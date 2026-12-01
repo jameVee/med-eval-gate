@@ -36,10 +36,10 @@ class Settings:
             # Google Gemini's OpenAI-compatible endpoint (free key: https://aistudio.google.com/apikey).
             llm_base_url=_env("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
             llm_api_key=_env("LLM_API_KEY", os.getenv("GEMINI_API_KEY", "")),
-            agent_model=_env("AGENT_MODEL", "gemini-2.5-flash-lite"),
-            judge_model=_env("JUDGE_MODEL", "gemini-2.5-flash"),
+            agent_model=_env("AGENT_MODEL", "gemini-3.1-flash-lite"),
+            judge_model=_env("JUDGE_MODEL", "gemini-3.5-flash-lite"),
             embed_model=_env("EMBED_MODEL", "BAAI/bge-small-en-v1.5"),
-            cache_dir=Path(_env("EVALGATE_CACHE_DIR", ".cache/llm")),
+            cache_dir=Path(_env("EVALGATE_CACHE_DIR", "data/llm-cache")),
             gold_path=Path(_env("GOLD_PATH", "data/gold.jsonl")),
             thresholds_path=Path(_env("THRESHOLDS_PATH", "data/thresholds.json")),
             prompt_path=Path(_env("PROMPT_PATH", "agent/system_prompt.md")),

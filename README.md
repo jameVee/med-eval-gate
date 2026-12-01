@@ -36,7 +36,7 @@ gold question ──► agent under test ──► answer
 
 After a merge, [`baseline.yml`](.github/workflows/baseline.yml) re-evaluates `main`, commits the new baseline and republishes the website.
 
-LLM responses are cached by `(model, messages, params)`, so re-running an unchanged prompt makes zero API calls and the gate is deterministic.
+LLM responses are cached by `(model, messages, params)` in [`data/llm-cache/`](data/llm-cache/), and the cache is committed for `main`. Re-running an unchanged prompt makes zero API calls, so the gate is deterministic, and you can reproduce the baseline **without an API key**. A PR only pays for the answers its change actually alters.
 
 ## Run it locally
 
@@ -61,7 +61,7 @@ Set `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` (the free Langfuse Cloud pla
 
 | Piece | Choice |
 |---|---|
-| Agent & judge LLMs | Google Gemini free tier via its OpenAI-compatible API: `gemini-2.5-flash-lite` (agent), `gemini-2.5-flash` (judge) |
+| Agent & judge LLMs | Google Gemini free tier via its OpenAI-compatible API: `gemini-3.1-flash-lite` (agent), `gemini-3.5-flash-lite` (judge) |
 | Embeddings | `BAAI/bge-small-en-v1.5` via fastembed (ONNX, CPU) |
 | CI | GitHub Actions (public repo) |
 | Tracing | Langfuse Cloud Hobby |

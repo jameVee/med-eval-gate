@@ -180,6 +180,29 @@
   const state = { outcome: "all", tier: "all", q: "", open: new Set() };
   let RESULTS = null;
 
+  // Tiny, safe Markdown subset for LLM answers: escape first, then headings, bullets, bold, italics.
+  function md(text) {
+    const inline = (s) => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<i>$2</i>");
+    const out = [];
+    let list = false;
+    for (const raw of esc(text).split(/\r?\n/)) {
+      const line = raw.trim();
+      const bullet = line.match(/^[*\-•]\s+(.*)/) || line.match(/^\d+\.\s+(.*)/);
+      if (bullet) {
+        if (!list) { out.push("<ul>"); list = true; }
+        out.push(`<li>${inline(bullet[1])}</li>`);
+        continue;
+      }
+      if (list) { out.push("</ul>"); list = false; }
+      const h = line.match(/^#{1,6}\s+(.*)/);
+      if (h) out.push(`<p class="md-h">${inline(h[1])}</p>`);
+      else if (line === "---") continue;
+      else if (line) out.push(`<p>${inline(line)}</p>`);
+    }
+    if (list) out.push("</ul>");
+    return out.join("");
+  }
+
   function detailHTML(c) {
     const j = c.judge;
     const scores = j
@@ -188,7 +211,7 @@
       : `<p class="small muted" style="margin-top:14px">Decided by tier 1 (similarity ${c.similarity.toFixed(3)} ${c.tier === "fast_pass" ? "≥ S1" : "< S0"}), so no judge call was made.</p>`;
     return `
       <div class="detail-grid">
-        <div><h4>Agent answer</h4><div class="text">${esc(c.answer)}</div></div>
+        <div><h4>Agent answer</h4><div class="text md">${md(c.answer)}</div></div>
         <div><h4>Reference · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a></h4><div class="text">${esc(c.reference)}</div></div>
       </div>
       ${scores}`;

@@ -30,7 +30,7 @@ env:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -45,11 +45,13 @@ jobs:
       - name: Unit tests
         run: pytest -q
 
-      # LLM responses are cached by (model, prompt, input): unchanged prompts cost 0 API calls.
+      # LLM responses are cached by (model, prompt, input) in data/llm-cache (committed for main): unchanged prompts cost 0 API calls.
       - name: Restore LLM + embedding cache
         uses: actions/cache@v4
         with:
-          path: .cache
+          path: |
+            .cache
+            data/llm-cache
           key: evalgate-${{ github.run_id }}
           restore-keys: evalgate-
 

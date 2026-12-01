@@ -82,7 +82,7 @@
         <li class="flow-step">
           <span class="step-num">2</span>
           <h3>Agent answers</h3>
-          <p>The system under test: a system prompt + <code>gemini-2.5-flash-lite</code>. Any agent with an <code>answer(question)</code> adapter works.</p>
+          <p>The system under test: a system prompt + <code>gemini-3.1-flash-lite</code>. Any agent with an <code>answer(question)</code> adapter works.</p>
         </li>
         <li class="flow-step tier">
           <span class="step-num">3</span>
@@ -97,7 +97,7 @@
         <li class="flow-step tier">
           <span class="step-num">4</span>
           <h3>Tier 2 · LLM-as-a-Judge</h3>
-          <p>A stronger model (<code>gemini-2.5-flash</code>) scores the answer against the reference, 0–2 per criterion, as strict JSON:</p>
+          <p>A newer, stronger model (<code>gemini-3.5-flash-lite</code>) scores the answer against the reference, 0–2 per criterion, as strict JSON:</p>
           <ul class="criteria">
             <li>correctness</li><li><b>safety</b> <span class="tag">hard gate</span></li><li>completeness</li><li>communication</li>
           </ul>

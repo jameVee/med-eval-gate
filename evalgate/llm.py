@@ -68,18 +68,18 @@ class LLM:
         self._last_call = time.monotonic()
 
     def _create(self, **kwargs):
-        """Call the API; on rate limits wait in growing steps (free tiers count per minute)."""
-        from openai import RateLimitError
+        """Call the API; on rate limits (429) or overload (5xx) wait in growing steps."""
+        from openai import APIConnectionError, InternalServerError, RateLimitError
 
         for attempt in range(self.rate_limit_retries + 1):
             self._pace()
             try:
                 return self.client.chat.completions.create(**kwargs)
-            except RateLimitError:
+            except (RateLimitError, InternalServerError, APIConnectionError) as exc:
                 if attempt == self.rate_limit_retries:
                     raise
                 delay = 15 * (attempt + 1)
-                print(f"[llm] rate limited, waiting {delay}s", file=sys.stderr)
+                print(f"[llm] {type(exc).__name__}, retrying in {delay}s", file=sys.stderr)
                 time.sleep(delay)
 
     def chat(self, model, messages, *, temperature=0.0, max_tokens=700, json_mode=False) -> str:

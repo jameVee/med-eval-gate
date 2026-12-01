@@ -28,7 +28,7 @@ env:
 jobs:
   baseline:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Check API key
         id: key
@@ -55,7 +55,9 @@ jobs:
       - uses: actions/cache@v4
         if: steps.key.outputs.ok == 'true'
         with:
-          path: .cache
+          path: |
+            .cache
+            data/llm-cache
           key: evalgate-${{ github.run_id }}
           restore-keys: evalgate-
 
@@ -73,7 +75,7 @@ jobs:
           cp baseline/results.json site/data/results.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add baseline/results.json site/data/results.json data/thresholds.json
+          git add baseline/results.json site/data/results.json data/thresholds.json data/llm-cache
           git diff --cached --quiet && exit 0
           git commit -m "chore: update evaluation baseline [skip ci]"
           git push
