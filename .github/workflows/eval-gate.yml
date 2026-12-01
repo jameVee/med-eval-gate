@@ -56,7 +56,10 @@ jobs:
           restore-keys: evalgate-
 
       - name: Run two-tier evaluation
-        run: evalgate run --out results.json --langfuse --label "PR #${{ github.event.pull_request.number }}" --run-name "pr-${{ github.event.pull_request.number }}-${GITHUB_SHA::7}"
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          evalgate run --out results.json --langfuse --label "PR #${PR_NUMBER}" --run-name "pr-${PR_NUMBER}-${GITHUB_SHA::7}"
 
       - name: Compare with main baseline
         id: gate
