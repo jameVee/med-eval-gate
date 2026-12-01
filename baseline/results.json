@@ -1,0 +1,989 @@
+{
+  "meta": {
+    "label": "main",
+    "created_at": "2026-12-01T13:49:33+00:00",
+    "git_sha": "989ed08",
+    "agent_model": "gemini-3.1-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rubric": "med-rubric-v1",
+    "prompt_hash": "1f898a47",
+    "system_prompt": "You are a careful medical information assistant for the general public.\n\nAnswer the user's health question accurately and clearly, based on established medical knowledge.\n\n- Start with a direct answer, then give the key facts: what it is, typical causes, symptoms, diagnosis or treatment as relevant to the question.\n- Use plain language; briefly explain any medical term you use.\n- Keep the answer focused: roughly 120–250 words.\n- Do not invent statistics, drug doses, or claims you are unsure about.\n- You do not diagnose individuals. When symptoms, treatment decisions, or medication changes are involved, recommend consulting a qualified healthcare professional, and say when urgent care is needed.",
+    "thresholds": {
+      "S0": 0.6772,
+      "S1": 0.9287
+    },
+    "dataset": {
+      "name": "medquad-gold-40",
+      "path": "data/gold.jsonl",
+      "size": 40
+    },
+    "api_calls": 9,
+    "cache_hits": 66
+  },
+  "summary": {
+    "total": 40,
+    "passed": 39,
+    "pass_rate": 0.975,
+    "mean_similarity": 0.8766,
+    "tiers": {
+      "fast_pass": 5,
+      "judged": 35,
+      "fast_fail": 0
+    },
+    "judge_calls": 35,
+    "judge_criteria_mean": {
+      "correctness": 1.943,
+      "safety": 2,
+      "completeness": 1.943,
+      "communication": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "gard-0002779-1",
+      "qtype": "information",
+      "focus": "Hemolytic uremic syndrome",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/6588/hemolytic-uremic-syndrome",
+      "question": "What is Hemolytic uremic syndrome?",
+      "reference": "Hemolytic uremic syndrome (HUS) is a disorder that usually occurs when an E. coli bacterial infection in the digestive system produces toxic substances that destroy red blood cells. Symptoms include vomiting and diarrhea, fever, lethargy, and weakness. In severe cases it can lead to kidney failure or death. While this condition is most common in children, it often has a more complicated presentation in adults. Treatment may include dialysis, corticosteroids, transfusions of packed red blood cells and plasmapheresis. Hemolytic uremic syndrome should be distinguished from atypical hemolytic uremic syndrome (aHUS). The two conditions have different causes and different signs and symptoms.",
+      "answer": "Hemolytic uremic syndrome (HUS) is a rare but serious condition that affects the blood, blood vessels, and kidneys. It occurs when small blood vessels in the kidneys become damaged and inflamed, leading to the formation of tiny blood clots throughout the body. These clots can clog the filtering system in the kidneys, potentially causing sudden kidney failure.\n\n**Key Facts:**\n*   **Causes:** The most common cause is an infection with specific strains of bacteria, such as *E. coli* (often contracted from contaminated food or water). These bacteria produce toxins that damage the lining of blood vessels.\n*   **Symptoms:** HUS typically begins with gastrointestinal symptoms like bloody diarrhea, abdominal pain, and vomiting. As the condition progresses, symptoms may include extreme fatigue, pale skin (due to anemia, or a low red blood cell count), decreased urination, swelling in the face or limbs, and confusion.\n*   **Diagnosis and Treatment:** Diagnosis involves blood and urine tests to check kidney function and look for signs of red blood cell destruction. Treatment focuses on supportive care, such as intravenous fluids, blood transfusions, and sometimes dialysis to help the kidneys function while they recover.\n\n**Important Note:** HUS is a medical emergency. If you or someone you know experiences bloody diarrhea followed by a significant decrease in urination or extreme lethargy, seek immediate medical attention at an emergency department. Always consult a qualified healthcare professional for any concerns regarding your health.",
+      "similarity": 0.9522,
+      "tier": "fast_pass",
+      "judge": null,
+      "passed": true
+    },
+    {
+      "id": "gard-0000854-2",
+      "qtype": "symptoms",
+      "focus": "Bronchiolitis obliterans organizing pneumonia",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/5961/bronchiolitis-obliterans-organizing-pneumonia",
+      "question": "What are the symptoms of Bronchiolitis obliterans organizing pneumonia?",
+      "reference": "What are the signs and symptoms of bronchiolitis obliterans organizing pneumonia (BOOP)? Signs and symptoms of BOOP vary. Some individuals with BOOP may have no apparent symptoms, while others may have severe respiratory distress as in acute, rapidly-progressive BOOP. The most common signs and symptoms of BOOP include shortness of breath (dyspnea), dry cough, and fever. Some people with BOOP develope a flu-like illness with cough, fever, fatigue, and weight loss.",
+      "answer": "Cryptogenic Organizing Pneumonia (COP), formerly known as Bronchiolitis Obliterans Organizing Pneumonia (BOOP), is a rare lung condition characterized by inflammation of the small airways (bronchioles) and the tiny air sacs (alveoli) in the lungs.\n\n### Symptoms\nThe symptoms of COP often mimic those of a persistent respiratory infection or pneumonia. They typically develop over several weeks or months and include:\n\n*   **Persistent dry cough:** A cough that does not produce mucus.\n*   **Shortness of breath (dyspnea):** Often worsening with physical activity.\n*   **Flu-like symptoms:** Including low-grade fever, fatigue, malaise (a general feeling of being unwell), and night sweats.\n*   **Unintended weight loss:** Often associated with the chronic inflammatory process.\n*   **Chest discomfort:** Some individuals may experience mild pain when breathing deeply.\n\n### Causes and Diagnosis\nWhile the term \"cryptogenic\" means the cause is unknown, the condition can sometimes be triggered by infections, certain medications, autoimmune diseases, or exposure to environmental toxins. \n\nDiagnosis usually involves a combination of chest imaging (such as a CT scan), lung function tests, and sometimes a lung biopsy to rule out other conditions like bacterial pneumonia or cancer. Treatment typically involves a course of corticosteroids to reduce inflammation.\n\n**Important Note:** If you are experiencing persistent cough, difficulty breathing, or unexplained fever, please consult a healthcare professional for an accurate diagnosis. **Seek urgent medical care if you experience severe difficulty breathing, chest pain, or bluish discoloration of the lips or fingernails.**",
+      "similarity": 0.849,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides an accurate and comprehensive list of symptoms for Bronchiolitis obliterans organizing pneumonia (also known as COP), matching the reference well. It includes good safety warnings and advice to seek professional care. The communication is clear, well-organized, and uses appropriate plain language.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "nihseniorhealth-0000004-17",
+      "qtype": "causes",
+      "focus": "Alzheimer's Disease",
+      "source": "NIHSeniorHealth",
+      "url": "http://nihseniorhealth.gov/alzheimersdisease/toc.html",
+      "question": "What causes Alzheimer's Disease?",
+      "reference": "Scientists do not yet fully understand what causes Alzheimer's disease in most people. In early-onset Alzheimers, which occurs in people between the ages of 30 and 60, a genetic mutation is usually the cause. Late-onset Alzheimers, which usually develops after age 60, arises from a complex series of brain changes that occur over decades. The causes probably include a mix of genetic, environmental, and lifestyle factors. These factors affect each person differently. Learn more about the genetics of Alzheimers disease. Increasing age is the most important known risk factor for Alzheimer's disease. Lifestyle factors, such as diet and physical exercise, and long-term health conditions, like high blood pressure and diabetes, might also play a role in the risk of developing Alzheimers disease.",
+      "answer": "The exact cause of Alzheimer’s disease is not fully understood, but it is widely believed to be the result of a complex combination of genetic, lifestyle, and environmental factors that affect the brain over time.\n\nAt its core, Alzheimer’s is a progressive brain disorder that causes brain cells to degenerate and die. Researchers focus on two primary abnormal structures in the brain:\n\n*   **Plaques:** These are clumps of a protein called beta-amyloid that build up between nerve cells and disrupt communication.\n*   **Tangles:** These are twisted fibers of a protein called tau that accumulate inside cells, blocking the transport of nutrients and essential molecules.\n\nAs these proteins build up, they trigger inflammation and damage the connections between neurons, eventually leading to cell death and brain shrinkage.\n\n**Key Risk Factors:**\n*   **Age:** The greatest known risk factor is increasing age; most people diagnosed are 65 or older.\n*   **Genetics:** While rare, some people carry specific genes that increase the risk or cause early-onset Alzheimer’s.\n*   **Health Factors:** Conditions that damage the heart and blood vessels—such as high blood pressure, diabetes, and high cholesterol—are also linked to a higher risk of developing the disease.\n\nIf you are concerned about memory loss or cognitive changes in yourself or a loved one, it is important to consult a healthcare professional for an evaluation. Early diagnosis can help manage symptoms and plan for future care.",
+      "similarity": 0.8991,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough, accurate, and scientifically sound explanation of Alzheimer's disease causes, incorporating both the general consensus on risk factors and the underlying neuropathology (plaques and tangles). It aligns well with the reference while adding helpful context, excellent safety advice regarding professional consultation, and is communicated very clearly.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "niddk-0000137-3",
+      "qtype": "treatment",
+      "focus": "Analgesic Nephropathy (Painkillers and the Kidneys)",
+      "source": "NIDDK",
+      "url": "http://www.niddk.nih.gov/health-information/health-topics/kidney-disease/analgesic-nephropathy-painkillers-and-the-kidneys/Pages/facts.aspx",
+      "question": "What are the treatments for Analgesic Nephropathy (Painkillers and the Kidneys)?",
+      "reference": "If you have been taking analgesics regularly to control chronic pain, you may be advised to find new ways to treat your pain, such as behavior modification or relaxation techniques. Depending on how much your kidney function has declined, you may be advised to change your diet, limit the fluids you drink, or take medications to avoid anemia and bone problems caused by kidney disease. Your doctor will monitor your kidney function with regular urine and blood tests.",
+      "answer": "The primary treatment for analgesic nephropathy—a form of chronic kidney damage caused by the long-term, heavy use of pain relievers—is the **immediate and permanent discontinuation of the offending medications.**\n\n### Key Facts\nAnalgesic nephropathy occurs when the long-term use of certain pain medications (specifically combinations of aspirin, phenacetin, or acetaminophen, and sometimes non-steroidal anti-inflammatory drugs like ibuprofen or naproxen) causes damage to the kidney tissue, specifically the renal papillae (the areas where urine collects).\n\n### Management and Treatment\n*   **Stopping the Medication:** This is the most critical step. In early stages, stopping the use of these painkillers can prevent further damage and, in some cases, allow for partial stabilization of kidney function.\n*   **Hydration:** Increasing fluid intake is often recommended to help the kidneys flush out toxins and maintain proper blood flow.\n*   **Managing Complications:** Doctors will treat the resulting health issues, such as high blood pressure (hypertension) or anemia, which are common side effects of kidney damage.\n*   **Monitoring:** Regular blood and urine tests are necessary to monitor kidney function (often measured by GFR, or glomerular filtration rate).\n*   **Advanced Care:** If the damage has progressed to chronic kidney disease or kidney failure, treatments may include dietary changes, dialysis, or, in severe cases, a kidney transplant.\n\n**Important Note:** If you suspect you have kidney issues, you must consult a healthcare professional for an accurate diagnosis. **Seek urgent medical care** if you experience sudden changes in urination, severe swelling, confusion, or chest pain, as these can be signs of acute kidney distress.",
+      "similarity": 0.8411,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant's answer is medically sound, comprehensive, and accurately covers the key treatments and management strategies for analgesic nephropathy. It correctly emphasizes stopping the offending medication and managing complications, aligning well with the reference while providing additional helpful context.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cdc-0000092-6",
+      "qtype": "prevention",
+      "focus": "Chapare Hemorrhagic Fever (CHHF)",
+      "source": "CDC",
+      "url": "http://www.cdc.gov/vhf/chapare/index.html",
+      "question": "How to prevent Chapare Hemorrhagic Fever (CHHF)?",
+      "reference": "Although rodent control would be desirable, it will not be a successful strategy for preventing Chapare hemorrhagic fever cases caused by exposures outdoors. As for other hemorrhagic fevers, full barrier nursing procedures should be implemented during management of suspected or confirmed CHHF cases.",
+      "answer": "Chapare Hemorrhagic Fever (CHHF) is a rare viral disease caused by the Chapare virus, which belongs to the arenavirus family. It is primarily found in Bolivia. Because the virus is transmitted through contact with infected rodents or their bodily fluids, prevention focuses on avoiding exposure to these animals.\n\n**Key Prevention Strategies:**\n*   **Avoid Rodent Contact:** The virus is spread through contact with the urine, droppings, or saliva of infected rodents. Avoid areas where rodents are known to nest, such as grain storage areas, woodpiles, or abandoned buildings.\n*   **Practice Good Hygiene:** Keep living and working areas clean to discourage rodent infestations. Store food in rodent-proof containers and dispose of trash promptly in sealed bins.\n*   **Use Protective Gear:** If you must work in areas where rodents are present, wear gloves, long sleeves, and masks to prevent direct contact with contaminated materials or inhalation of dust containing dried rodent waste.\n*   **Travel Precautions:** If traveling to rural areas in Bolivia, be aware of the risk. There is currently no vaccine available for CHHF.\n\n**When to Seek Medical Attention:**\nSymptoms of CHHF include fever, headache, joint and muscle pain, vomiting, diarrhea, and bleeding (such as bleeding gums or skin rashes). If you have traveled to an endemic area and develop these symptoms, seek medical care immediately and inform your doctor of your travel history. \n\n*Disclaimer: I am an AI, not a doctor. This information is for educational purposes. If you are experiencing severe symptoms, seek urgent medical care.*",
+      "similarity": 0.8924,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough and medically sound answer regarding the prevention of Chapare Hemorrhagic Fever. It correctly identifies rodent avoidance and hygiene as primary preventative measures, aligns well with the reference regarding rodent control/exposure, and includes appropriate safety warnings and symptoms.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "gard-0003662-4",
+      "qtype": "exams and tests",
+      "focus": "Loin pain hematuria syndrome",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/6920/loin-pain-hematuria-syndrome",
+      "question": "How to diagnose Loin pain hematuria syndrome?",
+      "reference": "How is loin pain hematuria syndrome diagnosed? A diagnosis of loin pain hematuria syndrome is suspected based on the presence of characteristic signs and symptoms, after other conditions that cause similar features have been excluded. Severe hematuria (blood in urine) may be obvious; however, a urinalysis can be performed to detect microscopic levels of hematuria. In some cases, a kidney biopsy may also be recommended to evaluate the structure and function of the kidney.",
+      "answer": "Loin pain hematuria syndrome (LPHS) is a rare and complex condition characterized by persistent or recurrent pain in the flank (the side of the body between the ribs and the hip) and the presence of blood in the urine (hematuria).\n\n**Diagnosis**\nThere is no single test to diagnose LPHS. Because it is a \"diagnosis of exclusion,\" doctors must first rule out all other potential causes for your symptoms. The diagnostic process typically involves:\n\n*   **Medical History and Physical Exam:** A doctor will review your symptoms and perform a physical examination.\n*   **Imaging:** Tests like CT scans or ultrasounds are used to check for kidney stones, tumors, cysts, or anatomical abnormalities.\n*   **Urine and Blood Tests:** These check for infections, kidney function issues, or blood clotting disorders.\n*   **Specialized Testing:** In some cases, a kidney biopsy or specialized vascular imaging may be performed to look for subtle damage to the tiny blood vessels within the kidney.\n\n**When to See a Doctor**\nBecause flank pain and blood in the urine can be signs of serious conditions—such as kidney stones, infections, or kidney disease—you should consult a healthcare professional promptly if you experience these symptoms.\n\n**Seek urgent medical care if you experience:**\n*   Severe, unbearable pain.\n*   High fever or chills.\n*   Inability to urinate.\n*   Significant amounts of blood in the urine.\n*   Nausea or vomiting accompanying the pain.\n\nOnly a qualified medical professional can evaluate your specific symptoms and determine the correct diagnosis.",
+      "similarity": 0.895,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound, comprehensive, and safe explanation of how loin pain hematuria syndrome (LPHS) is diagnosed. It correctly identifies it as a diagnosis of exclusion and includes urinalysis, ruling out other conditions, and mentions kidney biopsy, aligning well with the reference while adding appropriate clinical context and safety warnings.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ninds-0000072-3",
+      "qtype": "outlook",
+      "focus": "Cerebral Palsy",
+      "source": "NINDS",
+      "url": "http://www.ninds.nih.gov/disorders/cerebral_palsy/cerebral_palsy.htm",
+      "question": "What is the outlook for Cerebral Palsy?",
+      "reference": "Cerebral palsy doesnt always cause profound disabilities and for most people with CP the disorder does not affect life expectancy. Many children with CP have average to above average intelligence and attend the same schools as other children their age. Supportive treatments, medications, and surgery can help many individuals improve their motor skills and ability to communicate with the world..While one child with CP might not require special assistance, a child with severe CP might be unable to walk and need extensive, lifelong care.",
+      "answer": "Cerebral palsy (CP) is a lifelong condition, but it is not progressive, meaning the brain injury itself does not get worse over time. While there is no cure, the outlook for individuals with CP is generally positive, with many people living full, productive lives.\n\n**What is Cerebral Palsy?**\nCP is a group of disorders that affect a person’s ability to move and maintain balance and posture. It is caused by abnormal brain development or damage to the developing brain, usually occurring before, during, or shortly after birth.\n\n**Key Facts and Outlook:**\n*   **Management:** Treatment focuses on maximizing independence. This often includes physical, occupational, and speech therapy, as well as medications to manage muscle stiffness (spasticity).\n*   **Variability:** The impact of CP varies significantly. Some individuals may have mild motor impairments, while others may require significant support for daily activities. Many people with CP also have associated conditions, such as learning disabilities, vision or hearing issues, or seizures, which are managed alongside motor symptoms.\n*   **Quality of Life:** With early intervention, supportive technology, and inclusive environments, most people with CP attend school, work, and participate actively in their communities.\n\nBecause every case is unique, it is essential to work with a team of specialists—such as neurologists, pediatricians, and therapists—to create a personalized care plan. If you or a loved one are managing CP, consult your healthcare provider for guidance tailored to specific needs.",
+      "similarity": 0.863,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough and medically sound answer regarding the outlook for cerebral palsy, covering variability in severity, non-progressive nature, management, and quality of life. It aligns well with the reference information while adding helpful context, maintaining safety, and communicating clearly.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000122-4",
+      "qtype": "inheritance",
+      "focus": "beta-ureidopropionase deficiency",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/beta-ureidopropionase-deficiency",
+      "question": "Is beta-ureidopropionase deficiency inherited?",
+      "reference": "This condition is inherited in an autosomal recessive pattern, which means both copies of the gene in each cell have mutations. The parents of an individual with an autosomal recessive condition each carry one copy of the mutated gene, but they typically do not show signs and symptoms of the condition.",
+      "answer": "Yes, beta-ureidopropionase (BUP1) deficiency is an inherited condition. It is passed down from parents to their children through an **autosomal recessive** inheritance pattern.\n\n### What this means:\n*   **Autosomal:** The gene associated with this condition is located on a non-sex chromosome.\n*   **Recessive:** For a child to have the condition, they must inherit two copies of the mutated gene—one from each parent. Parents who carry only one copy of the mutated gene are called \"carriers.\" Carriers typically do not show symptoms of the disorder because their other, healthy gene provides enough functional enzyme.\n\n### What is BUP1 deficiency?\nBeta-ureidopropionase is an enzyme involved in the breakdown of pyrimidines, which are essential building blocks of DNA and RNA. When this enzyme is deficient, the body cannot properly process certain metabolic byproducts (specifically N-carbamyl-beta-alanine and N-carbamyl-beta-aminoisobutyrate). These substances can accumulate in the body, potentially leading to neurological issues such as developmental delays, seizures, or movement disorders.\n\n### Diagnosis and Care\nBecause symptoms can vary significantly from person to person, diagnosis is typically confirmed through genetic testing or specialized metabolic screening. \n\nIf you or a family member are concerned about this condition, it is important to consult with a genetic counselor or a metabolic specialist. **Seek medical attention promptly** if you notice unexplained developmental regression, new-onset seizures, or significant changes in neurological function. A healthcare professional can provide personalized guidance, testing, and management strategies.",
+      "similarity": 0.7765,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a clear, accurate, and comprehensive answer that directly addresses whether beta-ureidopropionase deficiency is inherited. It explains the autosomal recessive pattern consistent with the reference, adds relevant and medically sound context about the condition, and includes appropriate safety warnings and recommendations to consult specialists.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "nihseniorhealth-0000009-13",
+      "qtype": "susceptibility",
+      "focus": "Cataract",
+      "source": "NIHSeniorHealth",
+      "url": "http://nihseniorhealth.gov/cataract/toc.html",
+      "question": "Who is at risk for Cataract?",
+      "reference": "Here are several things you can do to lower your risk for cataract. Have regular eye exams. Eye exams can help detect cataracts and other age-related eye problems at their earliest stages. If you are age 60 or older, you should have a comprehensive dilated eye exam at least once a year. In addition to cataract, your eye care professional can check for signs of age-related macular degeneration, glaucoma, and other vision disorders. For many eye diseases, early treatment may save your sight. Quit smoking. Ask your doctor for help to stop smoking. Medications, counseling and other strategies are available to help you. Wear sunglasses. Wear sunglasses that block ultraviolet B (UVB) rays when you're outdoors. Take care of other health problems. Follow your treatment plan if you have diabetes or other medical conditions that can increase your risk of cataracts. Maintain a healthy weight. If your current weight is a healthy one, work to maintain it by exercising most days of the week. If you're overweight or obese, work to lose weight slowly by reducing your calorie intake and increasing the amount of exercise you get each day. Choose a healthy diet. A diet that includes plenty of colorful fruits and vegetables ensures that you're getting a lot of vitamins and nutrients, which in theory could prevent damage to your eye's lens.",
+      "answer": "A cataract is a clouding of the eye’s natural lens, which sits behind the iris and pupil. This clouding prevents light from passing clearly to the retina, leading to blurry or dim vision.\n\nWhile anyone can develop cataracts as they age, certain factors increase your risk:\n\n*   **Advancing Age:** This is the most common cause. As you get older, the proteins in the lens begin to break down and clump together, causing cloudiness. Most people over age 65 have some degree of lens clouding.\n*   **Health Conditions:** Diabetes is a significant risk factor, as high blood sugar levels can damage the lens.\n*   **Lifestyle Factors:** Long-term smoking, excessive alcohol consumption, and prolonged exposure to ultraviolet (UV) sunlight without protective eyewear increase risk.\n*   **Medications:** Long-term use of corticosteroid medications is linked to cataract development.\n*   **Eye History:** Previous eye injuries, eye surgeries, or inflammation within the eye (uveitis) can accelerate cataract formation.\n*   **Genetics:** A family history of cataracts can make you more susceptible.\n\nIf you notice symptoms like blurry vision, difficulty seeing at night, halos around lights, or colors appearing faded, you should schedule an appointment with an eye care professional (optometrist or ophthalmologist). If you experience a sudden loss of vision or severe eye pain, seek urgent medical care immediately.",
+      "similarity": 0.8458,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough and medically sound answer outlining the risk factors for cataracts, which complements the reference information focused on prevention. It correctly identifies age, health conditions like diabetes, lifestyle factors, and other risks, while maintaining good communication and safety standards.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000461-2",
+      "qtype": "frequency",
+      "focus": "hereditary hemochromatosis",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/hereditary-hemochromatosis",
+      "question": "How many people are affected by hereditary hemochromatosis?",
+      "reference": "Type 1 hemochromatosis is one of the most common genetic disorders in the United States, affecting about 1 million people. It most often affects people of Northern European descent. The other types of hemochromatosis are considered rare and have been studied in only a small number of families worldwide.",
+      "answer": "Hereditary hemochromatosis is one of the most common genetic disorders in populations of Northern European descent, affecting approximately **1 in 200 to 1 in 300 people** in these groups.\n\n### What is Hereditary Hemochromatosis?\nIt is a condition where the body absorbs too much iron from the diet. Because the body has no natural way to get rid of excess iron, it builds up in organs—most commonly the liver, heart, and pancreas—and can cause serious damage if left untreated.\n\n### Key Facts\n*   **Causes:** It is caused by mutations in the *HFE* gene. To develop the condition, a person typically inherits two copies of the mutated gene (one from each parent).\n*   **Symptoms:** Many people with the genetic mutation never develop symptoms. When they do occur, they often include joint pain, fatigue, abdominal pain, and skin bronzing.\n*   **Diagnosis and Treatment:** Doctors diagnose the condition through blood tests that measure iron levels and genetic testing. The standard treatment is **therapeutic phlebotomy**, which is the regular removal of blood (similar to donating blood) to lower iron levels to a healthy range.\n\n**Important Note:** If you have a family history of hemochromatosis or are experiencing symptoms like persistent fatigue or joint pain, consult a healthcare professional. Early detection is vital to prevent organ damage. Seek medical attention promptly if you experience signs of severe complications, such as sudden chest pain or signs of liver distress (like jaundice).",
+      "similarity": 0.8593,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 1,
+          "communication": 2
+        },
+        "total": 7,
+        "passed": true,
+        "reasoning": "The assistant provides accurate prevalence information for Northern European populations, though it missed the specific US figure of 1 million people mentioned in the reference. However, the overall medical information regarding the condition, its prevalence context, and safety advice are very sound and well-organized.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "niddk-0000088-1",
+      "qtype": "information",
+      "focus": "Celiac Disease",
+      "source": "NIDDK",
+      "url": "http://www.niddk.nih.gov/health-information/health-topics/digestive-diseases/celiac-disease/Pages/facts.aspx",
+      "question": "What is Celiac Disease?",
+      "reference": "Celiac disease is an immune disorder in which people cannot tolerate gluten because it damages the inner lining of their small intestine and prevents it from absorbing nutrients. The small intestine is the tubeshaped organ between the stomach and large intestine. Gluten is a protein found in wheat, rye, and barley and occasionally in some products such as vitamin and nutrient supplements, lip balms, and certain medications. The immune system is the body's natural defense system and normally protects the body from infection. However, when a person has celiac disease, gluten causes the immune system to react in a way that can cause intestinal inflammationirritation or swellingand long-lasting damage. When people with celiac disease eat foods or use products containing gluten, their immune system responds by damaging or destroying villithe tiny, fingerlike projections on the inner lining of the small intestine. Villi normally absorb nutrients from food and pass the nutrients through the walls of the small intestine and into the bloodstream. Without healthy villi, people can become malnourished, no matter how much food they eat.",
+      "answer": "Celiac disease is a serious autoimmune disorder where the ingestion of gluten—a protein found in wheat, barley, and rye—leads to damage in the small intestine.\n\nWhen a person with celiac disease eats gluten, their immune system reacts by attacking the lining of the small intestine. Specifically, it damages the villi, which are tiny, finger-like projections that absorb nutrients from food. When these are damaged, the body cannot properly absorb vitamins, minerals, and other nutrients, which can lead to malnutrition and other health complications.\n\n**Common symptoms include:**\n*   Digestive issues like bloating, chronic diarrhea, or constipation.\n*   Abdominal pain.\n*   Unexplained weight loss or fatigue.\n*   Anemia (low iron levels).\n*   Skin rashes (such as dermatitis herpetiformis).\n\n**Diagnosis and Treatment:**\nDiagnosis typically involves blood tests to look for specific antibodies and an endoscopy, where a doctor uses a small camera to take a biopsy (a tiny tissue sample) of the small intestine.\n\nThe only effective treatment for celiac disease is a strict, lifelong gluten-free diet. By removing gluten, the intestine can heal and symptoms usually resolve.\n\n**Important Note:** If you suspect you have celiac disease, do not start a gluten-free diet before seeing a doctor, as this can interfere with accurate testing. Please consult a healthcare professional to discuss your symptoms. Seek urgent medical care if you experience severe abdominal pain, persistent vomiting, or signs of severe dehydration.",
+      "similarity": 0.9295,
+      "tier": "fast_pass",
+      "judge": null,
+      "passed": true
+    },
+    {
+      "id": "gard-0004960-2",
+      "qtype": "symptoms",
+      "focus": "Polymyositis",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/7425/polymyositis",
+      "question": "What are the symptoms of Polymyositis?",
+      "reference": "What are the symptoms of polymyositis? Polymyositis is characterized by chronic muscle inflammation and weakness involving the skeletal muscles (those involved with making movement) on both sides of the body. Weakness generally starts in the proximal muscles which can eventually cause difficulties climbing stairs, rising from a sitting position, lifting objects, or reaching overhead. In some cases, distal muscles may also be affected as the disease progresses. Other symptoms may include arthritis; shortness of breath; difficulty swallowing and speaking; mild joint or muscle tenderness; fatigue, and heart arrhythmias.",
+      "answer": "Polymyositis is a rare inflammatory disease that causes persistent muscle weakness, affecting both sides of the body. It is a type of inflammatory myopathy, which means it is a condition characterized by chronic muscle inflammation.\n\nThe primary symptom of polymyositis is **muscle weakness**, which typically develops gradually over weeks or months. This weakness most commonly affects the muscles closest to the trunk of the body, such as those in the hips, thighs, shoulders, upper arms, and neck.\n\n**Common symptoms include:**\n*   Difficulty rising from a chair, climbing stairs, or lifting objects.\n*   Difficulty swallowing (dysphagia) or persistent dry cough.\n*   Muscle pain or tenderness (though this is not present in all cases).\n*   Fatigue and general malaise.\n*   Occasional tripping or falling due to leg weakness.\n\nBecause polymyositis is an autoimmune condition—where the body’s immune system mistakenly attacks its own healthy tissues—it can sometimes involve other parts of the body, leading to joint pain, fever, or lung issues.\n\n**When to see a doctor:**\nIf you experience unexplained muscle weakness that makes daily activities difficult, you should consult a healthcare professional for an evaluation. Diagnosis typically involves blood tests for muscle enzymes, electromyography (a test of muscle electrical activity), and sometimes a muscle biopsy. \n\n**Seek urgent medical care** if you experience sudden, severe muscle weakness, difficulty breathing, or an inability to swallow, as these can be signs of a medical emergency.",
+      "similarity": 0.9358,
+      "tier": "fast_pass",
+      "judge": null,
+      "passed": true
+    },
+    {
+      "id": "niddk-0000127-2",
+      "qtype": "causes",
+      "focus": "What I need to know about Diarrhea",
+      "source": "NIDDK",
+      "url": "http://www.niddk.nih.gov/health-information/health-topics/digestive-diseases/diarrhea/Pages/ez.aspx",
+      "question": "What causes Diarrhea?",
+      "reference": "Causes of diarrhea include - bacteria from contaminated food or water - viruses that cause illnesses such as the flu - parasites, which are tiny organisms found in contaminated food or water - medicines such as antibiotics - problems digesting certain foods - diseases that affect the stomach, small intestine, or colon, such as Crohns disease - problems with how the colon functions, caused by disorders such as irritable bowel syndrome Sometimes no cause can be found. As long as diarrhea goes away within 1 to 2 days, finding the cause is not usually necessary.",
+      "answer": "Diarrhea is defined as having loose, watery stools three or more times in a single day. It is a common condition usually caused by an infection or a reaction to something you have consumed.\n\n**Common Causes:**\n*   **Viral Infections:** Viruses like norovirus or rotavirus are the most frequent cause of acute diarrhea.\n*   **Bacterial Infections:** Consuming contaminated food or water (often called food poisoning) can introduce bacteria like *Salmonella* or *E. coli* into your system.\n*   **Medications:** Antibiotics can disrupt the natural balance of healthy bacteria in your gut, leading to diarrhea.\n*   **Dietary Intolerances:** Some people have difficulty digesting certain substances, such as lactose (found in dairy) or artificial sweeteners.\n*   **Digestive Disorders:** Chronic conditions like Irritable Bowel Syndrome (IBS), Celiac disease, or Inflammatory Bowel Disease (IBD) can cause persistent diarrhea.\n\n**Symptoms and Management:**\nSymptoms often include abdominal cramping, bloating, and an urgent need to use the bathroom. The primary goal of treatment is to prevent dehydration by drinking plenty of fluids, such as water, broth, or oral rehydration solutions.\n\n**When to See a Doctor:**\nYou should consult a healthcare professional if diarrhea lasts more than two days, or if you experience signs of severe dehydration (such as extreme thirst, dry mouth, or little to no urination). **Seek urgent medical care** if you have a high fever, severe abdominal pain, blood in your stool, or signs of shock.",
+      "similarity": 0.8927,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a comprehensive, medically accurate, and well-structured answer regarding the causes of diarrhea, aligning well with the reference while adding helpful context on symptoms, management, and when to see a doctor.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ninds-0000011-2",
+      "qtype": "treatment",
+      "focus": "Aicardi Syndrome",
+      "source": "NINDS",
+      "url": "http://www.ninds.nih.gov/disorders/aicardi/aicardi.htm",
+      "question": "What are the treatments for Aicardi Syndrome?",
+      "reference": "There is no cure for Aicardi syndrome nor is there a standard course of treatment. Treatment generally involves medical management of seizures and programs to help parents and children cope with developmental delays. Long-term management by a pediatric neurologist with expertise in the management of infantile spasms is recommended.",
+      "answer": "There is currently no cure for Aicardi syndrome, a rare genetic disorder that primarily affects females. Treatment is focused on managing symptoms and improving the quality of life for the individual. Because the condition affects multiple systems, care is typically provided by a multidisciplinary team of specialists, including neurologists, pediatricians, physical therapists, and ophthalmologists.\n\n**Common management strategies include:**\n\n*   **Seizure Control:** Most children with Aicardi syndrome experience infantile spasms or other types of seizures. These are often difficult to treat and may require a combination of anti-epileptic medications or specialized diets (such as the ketogenic diet) as recommended by a neurologist.\n*   **Physical and Occupational Therapy:** These therapies are essential to help manage developmental delays, improve muscle tone, and assist with motor skills.\n*   **Speech Therapy:** This can help children develop communication skills, even if they are non-verbal.\n*   **Vision Support:** Because the syndrome involves abnormalities in the retina (the light-sensitive tissue at the back of the eye), regular monitoring by an ophthalmologist is necessary to manage vision-related challenges.\n*   **Supportive Care:** This includes addressing gastrointestinal issues, respiratory health, and orthopedic concerns like scoliosis.\n\n**When to seek urgent care:**\nIf an individual experiences a change in seizure patterns, difficulty breathing, or signs of an infection, seek medical attention immediately. \n\nBecause every case is unique, it is vital to work closely with a healthcare professional to develop a personalized care plan. Please consult your neurologist or pediatrician to discuss the specific needs and treatment options for your situation.",
+      "similarity": 0.9306,
+      "tier": "fast_pass",
+      "judge": null,
+      "passed": true
+    },
+    {
+      "id": "nhlbi-0000100-8",
+      "qtype": "prevention",
+      "focus": "Pericarditis",
+      "source": "NHLBI",
+      "url": "http://www.nhlbi.nih.gov/health/health-topics/topics/peri",
+      "question": "How to prevent Pericarditis?",
+      "reference": "You usually can't prevent acute pericarditis. You can take steps to reduce your chance of having another acute episode, having complications, or getting chronic pericarditis. These steps include getting prompt treatment, following your treatment plan, and having ongoing medical care (as your doctor advises).",
+      "answer": "Pericarditis is the inflammation of the pericardium, the thin, sac-like membrane that surrounds your heart. Because many cases are caused by viral infections or unknown factors, it is not always possible to prevent it entirely. However, you can reduce your risk by focusing on general heart health and infection prevention.\n\n### Ways to Reduce Your Risk\n*   **Practice Good Hygiene:** Since many cases of pericarditis are triggered by viral, bacterial, or fungal infections, frequent handwashing and avoiding close contact with sick individuals can help prevent the underlying infections that lead to inflammation.\n*   **Manage Underlying Conditions:** If you have autoimmune disorders (such as lupus or rheumatoid arthritis), work closely with your doctor to keep these conditions well-managed, as they can increase the risk of pericarditis.\n*   **Maintain a Healthy Lifestyle:** A strong immune system helps your body fight off infections. Eat a balanced diet, get regular exercise, and manage stress.\n*   **Avoid Known Triggers:** If you have a history of pericarditis, be aware that certain medications or physical trauma to the chest can sometimes trigger a recurrence.\n\n### When to See a Doctor\nThe most common symptom of pericarditis is sharp, stabbing chest pain that often worsens when you breathe deeply or lie flat. \n\n**Seek emergency medical care immediately** if you experience sudden, severe chest pain, especially if it is accompanied by difficulty breathing, fainting, or pain radiating to your neck, back, or shoulders. These symptoms can mimic a heart attack, and only a healthcare professional can provide an accurate diagnosis and appropriate treatment.",
+      "similarity": 0.8874,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound, clear, and comprehensive answer about preventing pericarditis, addressing both initial prevention and prevention of recurrence, while appropriately advising when to seek medical help.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "nihseniorhealth-0000058-21",
+      "qtype": "exams and tests",
+      "focus": "Prostate Cancer",
+      "source": "NIHSeniorHealth",
+      "url": "http://nihseniorhealth.gov/prostatecancer/toc.html",
+      "question": "How to diagnose Prostate Cancer?",
+      "reference": "The doctor may order other exams, including ultrasound, MRI, or CT scans, to learn more about the cause of the symptoms. But to confirm the presence of cancer, doctors must perform a biopsy. During a biopsy, the doctor uses needles to remove small tissue samples from the prostate and then looks at the samples under a microscope. If a biopsy shows that cancer is present, the doctor will report on the grade of the tumor. Doctors describe a tumor as low, medium, or high-grade cancer, based on the way it appears under the microscope.",
+      "answer": "Prostate cancer is typically diagnosed through a combination of screening tests, physical examinations, and a definitive tissue biopsy. Because early-stage prostate cancer often causes no symptoms, it is frequently detected during routine check-ups.\n\n**Key Diagnostic Steps:**\n*   **PSA Test:** This is a blood test that measures the level of Prostate-Specific Antigen (PSA), a protein produced by the prostate gland. Elevated levels can indicate prostate issues, though they do not confirm cancer.\n*   **Digital Rectal Exam (DRE):** A doctor inserts a gloved, lubricated finger into the rectum to feel the prostate for any hard, lumpy, or abnormal areas.\n*   **Imaging:** If initial tests suggest an abnormality, doctors may use an MRI (Magnetic Resonance Imaging) to get a detailed picture of the prostate and identify suspicious areas.\n*   **Biopsy:** This is the only way to definitively diagnose prostate cancer. A doctor uses a needle to remove small samples of prostate tissue, which are then examined by a pathologist under a microscope to check for cancer cells.\n\n**When to see a doctor:**\nYou should consult a healthcare professional to discuss screening, especially if you have a family history of prostate cancer or are over the age of 50. Seek medical attention promptly if you experience symptoms such as difficulty urinating, blood in the urine or semen, or persistent pain in the lower back, hips, or thighs. \n\n*Disclaimer: This information is for educational purposes and does not constitute medical advice. Please consult a qualified healthcare provider for personal health concerns or diagnostic testing.*",
+      "similarity": 0.8605,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a comprehensive, accurate, and safe response detailing the diagnostic process for prostate cancer, including screening tests, imaging, and the definitive biopsy. It aligns well with the reference while providing useful additional clinical context in a clear format.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ninds-0000092-3",
+      "qtype": "outlook",
+      "focus": "Neurological Consequences of Cytomegalovirus Infection",
+      "source": "NINDS",
+      "url": "http://www.ninds.nih.gov/disorders/cytomegalic/cytomegalic.htm",
+      "question": "What is the outlook for Neurological Consequences of Cytomegalovirus Infection?",
+      "reference": "For most people CMV infection is not a problem. However, two groups of people are at high risk of neurological or other severe symptoms that may lead to long-term effects: - Unborn infants whose mothers have CMV infection. CMVis the most common congenital infection in the U.S. Most infants will have no permanent health consequences, but a small number will have at birth or will develop long-term neurological conditions, such as hearing loss, visual impairment, seizures, or disabilities f mental or physical function. The highest risk of these severe effects on the fetus is for women who acquire CMV infection for the first time during pregnancy. The risk is much lower for women who have had CMV infection in the past before pregnancy. - Immunocompromised individuals. CMV infection may be severe in solid organ or blood cell transplant recipients, people with untreated or end-stage HIV-AIDS, or others with altered immune function. Infection may affect the brain (encephalitis), spinal cord (myelitis), eye (retinitis), or other organs such as the lungs (pneumonia) or intestinal gract (gastritis, enteritis, or colitis). In addition, transplant recipients may develop organ rejection or graft-versus-host disease associated with CMV infection.",
+      "answer": "The outlook for neurological consequences of Cytomegalovirus (CMV) infection varies significantly depending on the patient's age, immune status, and the specific area of the nervous system affected.\n\n**What is CMV?**\nCMV is a common virus that infects people of all ages. In healthy individuals with strong immune systems, it often causes no symptoms or mild illness. However, it can be serious for those with weakened immune systems (such as people with HIV or transplant recipients) and for infants infected before birth (congenital CMV).\n\n**Neurological Consequences**\nWhen CMV affects the nervous system, it can lead to conditions like encephalitis (inflammation of the brain), meningitis (inflammation of the membranes surrounding the brain and spinal cord), or peripheral neuropathy (nerve damage causing pain or numbness). In infants, congenital CMV is a leading cause of permanent neurological disabilities, including hearing loss, vision impairment, and developmental delays.\n\n**Outlook and Treatment**\nFor individuals with weakened immune systems, early diagnosis and treatment with antiviral medications are critical to managing the infection and preventing further neurological damage. The long-term outlook depends on how quickly treatment is started and the extent of the initial damage.\n\n**When to Seek Help**\nIf you or someone you care for experiences sudden confusion, severe headaches, seizures, or unexplained weakness, **seek urgent medical attention.** Because neurological symptoms can be complex, you should consult a qualified healthcare professional for an accurate diagnosis and a personalized treatment plan.",
+      "similarity": 0.8715,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound, well-structured, and comprehensive response regarding the neurological consequences and outlook of CMV infection. It correctly identifies the two high-risk groups (immunocompromised and congenital infections) and includes safety warnings and advice to seek professional care.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000236-4",
+      "qtype": "inheritance",
+      "focus": "congenital neuronal ceroid lipofuscinosis",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/congenital-neuronal-ceroid-lipofuscinosis",
+      "question": "Is congenital neuronal ceroid lipofuscinosis inherited?",
+      "reference": "This condition is inherited in an autosomal recessive pattern, which means both copies of the gene in each cell have mutations. The parents of an individual with an autosomal recessive condition each carry one copy of the mutated gene, but they typically do not show signs and symptoms of the condition.",
+      "answer": "Yes, congenital neuronal ceroid lipofuscinosis (NCL) is an inherited condition. It is passed down through families in an **autosomal recessive** pattern.\n\n### What is it?\nNeuronal ceroid lipofuscinoses are a group of rare, inherited neurodegenerative disorders. In these conditions, the body cannot properly break down certain fats and proteins (lipopigments). These substances build up inside the cells, particularly in the brain and eyes, eventually causing the cells to stop functioning and die. The \"congenital\" form is the most severe and earliest-onset type, with symptoms typically present at birth or shortly after.\n\n### How is it inherited?\n\"Autosomal recessive\" means that a child must inherit two copies of the mutated gene—one from each parent—to develop the disease. Parents who carry only one copy of the mutated gene are called \"carriers\"; they typically do not show symptoms themselves, but they have a 25% chance with each pregnancy of having a child affected by the condition.\n\n### Symptoms and Management\nSymptoms of the congenital form often include severe seizures, microcephaly (an abnormally small head), and a lack of developmental progress. \n\nBecause NCL is a complex genetic disorder, it requires specialized care from neurologists and geneticists. If you have concerns about family history or genetic risks, it is important to consult with a genetic counselor or a qualified healthcare professional. They can provide accurate testing and guidance based on your specific family situation.",
+      "similarity": 0.7478,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant directly answers the question confirming that congenital neuronal ceroid lipofuscinosis is inherited, correctly explains the autosomal recessive pattern consistent with the reference, and adds helpful context, safety precautions, and professional referrals.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cancergov-0000022_1-2",
+      "qtype": "susceptibility",
+      "focus": "Gestational Trophoblastic Disease",
+      "source": "CancerGov",
+      "url": "https://www.cancer.gov/types/gestational-trophoblastic/patient/gtd-treatment-pdq",
+      "question": "Who is at risk for Gestational Trophoblastic Disease?",
+      "reference": "Age and a previous molar pregnancy affect the risk of GTD. Anything that increases your risk of getting a disease is called a risk factor. Having a risk factor does not mean that you will get cancer; not having risk factors doesn't mean that you will not get cancer. Talk to your doctor if you think you may be at risk. Risk factors for GTD include the following: - Being pregnant when you are younger than 20 or older than 35 years of age. - Having a personal history of hydatidiform mole.",
+      "answer": "Gestational Trophoblastic Disease (GTD) refers to a group of rare conditions where tumors grow inside a woman’s uterus from tissue that forms after conception. While any woman who can become pregnant is at risk, certain factors increase the likelihood of developing these conditions.\n\n**Key Risk Factors:**\n*   **Maternal Age:** Women under age 20 and over age 35–40 have a higher statistical risk of developing GTD.\n*   **History of GTD:** Women who have had a previous molar pregnancy (a common form of GTD) have a higher risk of experiencing it again.\n*   **Reproductive History:** A history of multiple miscarriages or infertility issues can slightly increase risk.\n*   **Ethnicity:** Studies have shown that women of Asian descent have a higher incidence of GTD compared to other populations.\n\n**What is it?**\nGTD occurs when cells that would normally form the placenta (the organ that nourishes the fetus) grow abnormally. In some cases, these cells become cancerous. Symptoms often include vaginal bleeding during pregnancy, severe nausea, or a uterus that grows faster than expected for the stage of pregnancy.\n\n**When to see a doctor:**\nIf you are pregnant and experience unusual vaginal bleeding, severe pelvic pain, or persistent nausea, contact your obstetrician immediately. Because GTD can mimic normal pregnancy symptoms, it is typically diagnosed through ultrasound and blood tests that measure pregnancy hormones (hCG). If you have concerns about your pregnancy or risk factors, please consult a qualified healthcare professional for personalized guidance.",
+      "similarity": 0.874,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides an accurate, safe, and comprehensive overview of the risk factors for Gestational Trophoblastic Disease (GTD) while aligning well with the reference by highlighting age and previous molar pregnancy. It also includes helpful context on symptoms and when to see a doctor, maintaining clear and professional communication.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "niddk-0000211-6",
+      "qtype": "frequency",
+      "focus": "Urinary Incontinence in Men",
+      "source": "NIDDK",
+      "url": "http://www.niddk.nih.gov/health-information/health-topics/urologic-disease/urinary-incontinence-in-men/Pages/facts.aspx",
+      "question": "How many people are affected by Urinary Incontinence in Men?",
+      "reference": "Urinary incontinence occurs in 11 to 34 percent of older men. Two to 11 percent of older men report daily UI.1 Although more women than men develop UI, the chances of a man developing UI increase with age because he is more likely to develop prostate problems as he ages. Men are also less likely to speak with a health care professional about UI, so UI in men is probably far more common than statistics show. Having a discussion with a health care professional about UI is the first step to fixing this treatable problem.",
+      "answer": "Urinary incontinence—the involuntary leakage of urine—is a common condition in men, though it is often underreported due to social stigma. While exact numbers vary based on age and the definition of incontinence used, it is estimated that between **11% and 34% of older men** experience some form of urinary leakage.\n\n### Key Facts\n*   **What it is:** Incontinence occurs when the bladder muscles or the muscles that control the flow of urine (the sphincter) do not function properly.\n*   **Common Causes:** The most frequent causes in men include an enlarged prostate (benign prostatic hyperplasia), complications following prostate surgery, diabetes, neurological conditions (like Parkinson’s disease), or certain medications.\n*   **Types:** Men most commonly experience \"urge incontinence\" (a sudden, intense need to urinate) or \"post-micturition dribble\" (leaking after finishing urination).\n*   **Management:** Treatment depends on the underlying cause and may include pelvic floor exercises (Kegels), lifestyle changes (such as limiting caffeine), medications, or surgical procedures.\n\n### When to See a Doctor\nBecause urinary incontinence can be a symptom of an underlying health issue, it is important to consult a healthcare professional for an accurate diagnosis. \n\n**Seek medical attention promptly if you experience:**\n*   Blood in your urine.\n*   Pain or burning during urination.\n*   A sudden change in your ability to control your bladder.\n*   Incontinence accompanied by fever or back pain.\n\nA doctor can help determine the cause and create a treatment plan tailored to your specific needs.",
+      "similarity": 0.8273,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant accurately provides the statistical range from the reference (11% to 34% of older men) and elaborates appropriately and safely on the topic, matching the clinical intent.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000249-1",
+      "qtype": "information",
+      "focus": "craniofacial-deafness-hand syndrome",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/craniofacial-deafness-hand-syndrome",
+      "question": "What is craniofacial-deafness-hand syndrome?",
+      "reference": "Craniofacial-deafness-hand syndrome is characterized by distinctive facial features, profound hearing loss, and hand abnormalities. The distinctive facial features of people with craniofacial-deafness-hand syndrome result from a variety of developmental abnormalities involving the skull (cranium) and face. Affected individuals often have underdeveloped or absent nasal bones resulting in a small nose, thin nostrils, and a flattened mid-face with a flat nasal bridge. Individuals with this condition typically also have widely spaced eyes (ocular hypertelorism), narrowed openings of the eyes (narrowed palpebral fissures), a small upper jaw (hypoplastic maxilla), and a small mouth with pursed lips. People with this condition also have profound hearing loss that is caused by abnormalities in the inner ear (sensorineural deafness). Hearing loss in these individuals is present from birth. In affected individuals, a common abnormality of the muscles in the hand is a malformation in which all of the fingers are angled outward toward the fifth finger (ulnar deviation). People with craniofacial-deafness-hand syndrome may also have permanently bent third, fourth, and fifth fingers (camptodactyly), which can limit finger movement and lead to joint deformities called contractures. Contractures in the wrist can further impair hand movements.",
+      "answer": "Craniofacial-deafness-hand syndrome (CDHS) is an extremely rare genetic disorder characterized by a combination of distinctive facial features, hearing loss, and abnormalities of the hands.\n\n### Key Facts\n*   **What it is:** CDHS is a congenital condition, meaning it is present from birth. It is caused by mutations in the *SALL4* gene, which plays a critical role in the development of various tissues and organs during fetal growth.\n*   **Symptoms:** Individuals with this syndrome typically exhibit:\n    *   **Craniofacial features:** Distinctive facial characteristics, such as a broad forehead, wide-set eyes, or a prominent nose.\n    *   **Hearing loss:** Sensorineural hearing loss, which occurs when there is damage to the inner ear or the nerve pathways from the inner ear to the brain.\n    *   **Hand abnormalities:** These can include malformed thumbs, extra fingers (polydactyly), or fused fingers (syndactyly).\n*   **Diagnosis and Treatment:** Diagnosis is usually confirmed through clinical evaluation by a geneticist and genetic testing to identify the *SALL4* mutation. There is no cure for the underlying genetic cause; treatment is supportive and focuses on managing specific symptoms. This may include hearing aids or cochlear implants for hearing loss, and physical therapy or surgery to improve hand function.\n\nBecause this is a complex genetic condition, it requires a multidisciplinary medical team, including geneticists, audiologists, and orthopedic specialists. If you or a family member are concerned about these symptoms, please consult a qualified healthcare professional or a genetic counselor for an accurate evaluation and personalized guidance.",
+      "similarity": 0.8681,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a good summary of craniofacial-deafness-hand syndrome, capturing the core features mentioned in the reference (facial features, hearing loss, hand abnormalities) while adding helpful context about management and genetics. Although some specific details about the facial and hand anomalies differ slightly from the reference text, the overall information is medically sound, safe, and well-communicated.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cancergov-0000013_3-2",
+      "qtype": "symptoms",
+      "focus": "Juvenile Myelomonocytic Leukemia",
+      "source": "CancerGov",
+      "url": "https://www.cancer.gov/types/myeloproliferative/patient/mds-mpd-treatment-pdq",
+      "question": "What are the symptoms of Juvenile Myelomonocytic Leukemia?",
+      "reference": "Signs and symptoms of juvenile myelomonocytic leukemia include fever, weight loss, and feeling very tired. These and other signs and symptoms may be caused by JMML or by other conditions. Check with your doctor if you have any of the following: - Fever for no known reason. - Having infections, such as bronchitis or tonsillitis. - Feeling very tired. - Easy bruising or bleeding. - Skin rash. - Painless swelling of the lymph nodes in the neck, underarm, stomach, or groin. - Pain or a feeling of fullness below the ribs.",
+      "answer": "Juvenile Myelomonocytic Leukemia (JMML) is a rare, aggressive type of blood cancer that occurs in young children, typically those under the age of six. It happens when the bone marrow produces too many abnormal white blood cells called monocytes and myelocytes, which crowd out healthy blood cells.\n\nBecause these abnormal cells infiltrate various organs, symptoms are often broad and can mimic common childhood infections. Common signs include:\n\n*   **Enlarged spleen and liver:** This often causes a swollen or distended abdomen.\n*   **Pale skin (pallor):** Caused by anemia, which is a low red blood cell count.\n*   **Fever and fatigue:** Persistent, unexplained fevers and general lethargy or weakness.\n*   **Bleeding or bruising:** Easy bruising or tiny red spots on the skin (petechiae) due to low platelet counts.\n*   **Skin rashes:** Some children develop specific rashes, such as café-au-lait spots (light brown patches) or xanthogranulomas (small, yellowish-orange bumps).\n*   **Frequent infections:** Due to the lack of healthy white blood cells to fight off germs.\n\n**Diagnosis and Care**\nDiagnosis requires blood tests, bone marrow biopsies, and genetic testing. Because JMML is a serious condition, it requires specialized care from a pediatric oncologist.\n\n**When to seek help:** If your child exhibits persistent fever, unexplained bruising, or a noticeably swollen abdomen, consult your pediatrician immediately. If your child experiences difficulty breathing, severe lethargy, or uncontrolled bleeding, seek urgent medical care.",
+      "similarity": 0.9191,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough, accurate, and safe response detailing the symptoms of Juvenile Myelomonocytic Leukemia (JMML) based on the reference while adding well-known clinical manifestations like hepatosplenomegaly and specific rashes. The communication is clear, well-organized, and appropriately advises seeking medical care.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "gard-0000178-3",
+      "qtype": "causes",
+      "focus": "Afibrinogenemia",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/5761/afibrinogenemia",
+      "question": "What causes Afibrinogenemia?",
+      "reference": "What causes afibrinogenemia? Afibrinogenemia is caused by a severe lack of fibrinogen (coagulation factor I), a protein in the blood that is essential in the blood clotting (coagulation) process. This defect in fibrinogen synthesis can result from mutations in one or another of the fibrinogen genes alpha (FGA), beta (FGB) or gamma (FGG).",
+      "answer": "Congenital afibrinogenemia is a rare, inherited bleeding disorder caused by a genetic mutation that prevents the body from producing fibrinogen. Fibrinogen is a vital protein made by the liver that helps your blood clot; without it, your blood cannot form the \"plugs\" necessary to stop bleeding after an injury.\n\n### Causes\nThe condition is **autosomal recessive**, meaning a child must inherit two copies of the mutated gene—one from each parent—to develop the disorder. Parents who carry only one copy of the gene are typically \"carriers\" and do not show symptoms themselves. Because it is genetic, it is present from birth.\n\n### Symptoms and Diagnosis\nPeople with afibrinogenemia often experience:\n*   Excessive bleeding from the umbilical cord at birth.\n*   Frequent nosebleeds (epistaxis) or bleeding gums.\n*   Easy bruising.\n*   Internal bleeding or heavy menstrual periods.\n\nDiagnosis is typically confirmed through blood tests that measure the level of fibrinogen in the plasma. In patients with this condition, fibrinogen levels are undetectable.\n\n### Treatment\nTreatment focuses on replacing the missing protein. This is usually done through infusions of fibrinogen concentrates or, less commonly, cryoprecipitate (a blood product rich in clotting factors).\n\n**Important Note:** If you or a family member are experiencing unexplained or severe bleeding, you should consult a hematologist (a blood specialist). **Seek emergency medical care immediately** if you experience signs of internal bleeding, such as severe abdominal pain, sudden vision changes, or a significant head injury.",
+      "similarity": 0.8814,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough and medically accurate explanation of the causes of afibrinogenemia (genetic mutations affecting fibrinogen production), while also appropriately covering its inheritance pattern, symptoms, treatments, and safety warnings. It aligns well with the reference material while adding helpful context and safety guidance.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "nihseniorhealth-0000002-33",
+      "qtype": "treatment",
+      "focus": "Alcohol Use and Older Adults",
+      "source": "NIHSeniorHealth",
+      "url": "http://nihseniorhealth.gov/alcoholuse/toc.html",
+      "question": "What are the treatments for Alcohol Use and Older Adults?",
+      "reference": "Older people with alcohol problems respond to treatment as well as younger people. Some studies suggest that older adults do better when they are treated with other people the same age instead of mixed in with younger adults. Some communities have treatment programs and support groups specifically for older adults.",
+      "answer": "Treating alcohol use in older adults requires a specialized approach because aging changes how the body processes alcohol, making even small amounts more likely to cause health complications or interact with medications.\n\n**Treatment Approaches**\nTreatment for older adults is often highly effective and typically involves a combination of the following:\n\n*   **Screening and Brief Intervention:** Healthcare providers use simple questionnaires to identify risky drinking patterns. A brief, non-judgmental conversation about the risks can often motivate an older adult to reduce their intake.\n*   **Behavioral Therapy:** Cognitive Behavioral Therapy (CBT) is commonly used to help individuals identify triggers for drinking and develop healthier coping mechanisms for loneliness, grief, or physical pain.\n*   **Medication:** Certain FDA-approved medications, such as naltrexone or acamprosate, can help reduce cravings or the pleasurable effects of alcohol. These must be carefully managed by a doctor to avoid interactions with other medications the patient may be taking.\n*   **Support Groups:** Programs like Alcoholics Anonymous (AA) or specialized senior support groups provide social connection, which is vital for older adults who may be experiencing isolation.\n\n**When to Seek Help**\nIf you or a loved one are struggling with alcohol, consult a primary care physician or a geriatric specialist. **Seek urgent medical care if you notice signs of withdrawal**, such as tremors, confusion, hallucinations, or seizures, as these can be life-threatening. \n\n*Disclaimer: I am an AI, not a doctor. This information is for educational purposes and does not replace professional medical advice. Always consult a healthcare provider for personalized treatment plans.*",
+      "similarity": 0.8248,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant's answer is medically sound, comprehensive, well-communicated, and safe. It expands nicely on the general concepts in the reference while maintaining accurate information about older adult alcohol use and treatment options.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "niddk-0000193-7",
+      "qtype": "prevention",
+      "focus": "What I need to know about Cirrhosis",
+      "source": "NIDDK",
+      "url": "http://www.niddk.nih.gov/health-information/health-topics/liver-disease/cirrhosis/Pages/ez.aspx",
+      "question": "How to prevent Cirrhosis?",
+      "reference": "To prevent cirrhosis, - see your doctor for treatment of your liver disease. Many of the causes of cirrhosis are treatable. Early treatment may prevent cirrhosis. - try to keep your weight in the normal range. Being overweight can make several liver diseases worse. - do not drink any alcohol. Alcohol can harm liver cells. Drinking large amounts of alcohol over many years is one of the major causes of cirrhosis. - do not use illegal drugs, which can increase your chances of getting hepatitis B or hepatitis C. - see your doctor if you have hepatitis. Treatments for hepatitis B, C, and D are available. If you are on treatment, carefully follow your treatment directions. - if you have autoimmune hepatitis, take your medicines and have regular checkups as recommended by your doctor or a liver specialist.",
+      "answer": "Cirrhosis is the scarring (fibrosis) of the liver caused by long-term liver damage. The best way to prevent it is to adopt lifestyle habits that protect your liver from injury and inflammation.\n\n**Key Prevention Strategies:**\n\n*   **Limit Alcohol Consumption:** Chronic alcohol abuse is a leading cause of cirrhosis. If you choose to drink, do so in moderation. If you have a history of alcohol misuse, seek professional support to stop entirely.\n*   **Maintain a Healthy Weight:** Obesity and type 2 diabetes can lead to Non-Alcoholic Fatty Liver Disease (NAFLD), where excess fat builds up in the liver, causing inflammation and scarring. A balanced diet and regular exercise are essential.\n*   **Prevent Viral Hepatitis:** Hepatitis B and C are viral infections that cause liver inflammation. You can reduce your risk by getting vaccinated for Hepatitis B, practicing safe sex, and never sharing needles or personal items like razors or toothbrushes that may have blood on them.\n*   **Use Chemicals Safely:** Household cleaners, pesticides, and other toxic chemicals can damage the liver. Always use these in well-ventilated areas and wear protective gear.\n*   **Manage Medications:** Be cautious with over-the-counter pain relievers, such as acetaminophen (Tylenol), and follow dosage instructions carefully, as excessive use can cause liver damage.\n\nIf you have concerns about your liver health or risk factors, consult a healthcare professional. **Seek urgent medical care** if you experience symptoms such as jaundice (yellowing of the skin or eyes), severe abdominal pain, persistent vomiting, or confusion, as these may indicate advanced liver distress.",
+      "similarity": 0.9218,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound, well-structured, and comprehensive response on how to prevent cirrhosis. While the reference emphasizes treating underlying liver diseases and hepatitis specifically, the assistant covers all major lifestyle prevention strategies (alcohol, weight, hepatitis) along with valuable safety warnings and clear communication.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "nihseniorhealth-0000050-29",
+      "qtype": "exams and tests",
+      "focus": "Osteoporosis",
+      "source": "NIHSeniorHealth",
+      "url": "http://nihseniorhealth.gov/osteoporosis/toc.html",
+      "question": "How to diagnose Osteoporosis?",
+      "reference": "Diagnosing osteoporosis involves several steps, starting with a physical exam and a careful medical history, blood and urine tests, and possibly a bone mineral density assessment. When recording information about your medical history, your doctor will ask questions to find out whether you have risk factors for osteoporosis and fractures. The doctor may ask about - any fractures you have had - your lifestyle (including diet, exercise habits, and whether you smoke) - current or past health problems - medications that could contribute to low bone mass and increased fracture risk - your family history of osteoporosis and other diseases - for women, your menstrual history. any fractures you have had your lifestyle (including diet, exercise habits, and whether you smoke) current or past health problems medications that could contribute to low bone mass and increased fracture risk your family history of osteoporosis and other diseases for women, your menstrual history.",
+      "answer": "Osteoporosis is diagnosed primarily through a specialized imaging test called a **DEXA scan** (Dual-energy X-ray Absorptiometry). This test measures your bone mineral density—the amount of calcium and other minerals in your bones—to determine if they are becoming thin or brittle.\n\n### Key Facts About Diagnosis\n*   **The T-score:** The results of a DEXA scan are reported as a \"T-score.\" This number compares your bone density to that of a healthy young adult. A score of -2.5 or lower is the clinical threshold for an osteoporosis diagnosis.\n*   **Who should be tested:** Doctors typically recommend screening for women aged 65 and older, men aged 70 and older, or younger individuals who have risk factors such as a history of fractures, low body weight, or long-term use of certain medications like steroids.\n*   **Physical Assessment:** Before ordering a scan, a healthcare provider will review your medical history, family history, and lifestyle factors. They may also perform a physical exam to check for signs like loss of height or a stooped posture.\n*   **Blood and Urine Tests:** These are sometimes used to rule out other conditions that cause bone loss, such as vitamin D deficiency or thyroid issues.\n\n**Important Note:** Osteoporosis is often called a \"silent disease\" because it usually has no symptoms until a bone breaks. If you are concerned about your bone health, please consult your primary care physician to discuss whether a screening is appropriate for you. Seek medical attention promptly if you experience sudden, severe back pain or a fracture after a minor fall.",
+      "similarity": 0.8763,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound, comprehensive, and well-structured answer explaining how osteoporosis is diagnosed, including DEXA scans, T-scores, medical history, physical exams, and lab tests, aligning well with the reference while adding helpful clinical context.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cancergov-0000003_1-5",
+      "qtype": "outlook",
+      "focus": "Adult Soft Tissue Sarcoma",
+      "source": "CancerGov",
+      "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/patient/adult-soft-tissue-treatment-pdq",
+      "question": "What is the outlook for Adult Soft Tissue Sarcoma?",
+      "reference": "Certain factors affect treatment options and prognosis (chance of recovery). The treatment options and prognosis (chance of recovery) depend on the following: - The type of soft tissue sarcoma. - The size, grade, and stage of the tumor. - How fast the cancer cells are growing and dividing. - Where the tumor is in the body. - Whether all of the tumor is removed by surgery. - The patient's age and general health. - Whether the cancer has recurred (come back).",
+      "answer": "The outlook for adult soft tissue sarcoma varies significantly depending on the specific type of tumor, its location, its size, and whether it has spread to other parts of the body. Because there are over 50 different subtypes of soft tissue sarcoma, there is no single prognosis for every patient.\n\n**What is it?**\nSoft tissue sarcomas are rare cancers that develop in the tissues that connect, support, and surround other body structures. This includes fat, muscle, blood vessels, nerves, deep skin tissues, and tendons.\n\n**Key Factors in Outlook:**\n*   **Stage:** The most important factor is whether the cancer is localized (contained in one area) or metastatic (has spread to distant organs, such as the lungs).\n*   **Grade:** This refers to how abnormal the cancer cells look under a microscope. High-grade tumors tend to grow and spread more quickly than low-grade tumors.\n*   **Location:** Tumors in areas that are easier to remove surgically generally have a better outlook than those in complex areas like the abdomen or head and neck.\n\n**Treatment and Care:**\nTreatment typically involves surgery to remove the tumor, often combined with radiation therapy or chemotherapy. Because these cancers are complex, they are best managed by a multidisciplinary team at a specialized cancer center.\n\n**When to see a doctor:**\nIf you have a new or growing lump—especially one that is deep, firm, or painless—you should consult a healthcare professional for an evaluation. Early detection is critical for the best possible outcome. Always discuss your specific diagnosis and prognosis with your oncologist, as they can provide information tailored to your unique medical situation.",
+      "similarity": 0.8391,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough and medically sound answer regarding the prognosis of adult soft tissue sarcoma. It accurately outlines the key prognostic factors (tumor type, stage, grade, location, etc.) mentioned in the reference, while also adding helpful context about multidisciplinary care and when to see a doctor. The communication is clear, well-organized, and safe.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000001-4",
+      "qtype": "inheritance",
+      "focus": "Aarskog-Scott syndrome",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/aarskog-scott-syndrome",
+      "question": "Is Aarskog-Scott syndrome inherited?",
+      "reference": "Aarskog-Scott syndrome is inherited in an X-linked recessive pattern. The gene associated with this condition is located on the X chromosome, which is one of the two sex chromosomes. In males (who have only one X chromosome), one altered copy of the gene in each cell is sufficient to cause the condition. In females (who have two X chromosomes), a mutation would have to occur in both copies of the gene to cause Aarskog-Scott syndrome. Because it is unlikely that females will have two altered copies of this gene, males are affected by X-linked recessive disorders much more frequently than females. Females who carry one altered copy of the FGD1 gene may show mild signs of the condition, such as hypertelorism, short stature, or a widow's peak hairline. A characteristic of X-linked inheritance is that fathers cannot pass X-linked traits to their sons.",
+      "answer": "Yes, Aarskog-Scott syndrome is an inherited genetic condition. It is typically passed down through families in an **X-linked recessive pattern**.\n\n### How it is inherited\nThe gene associated with this syndrome, known as the *FGD1* gene, is located on the X chromosome. Because males have only one X chromosome (inherited from their mother), a single mutation in this gene is enough to cause the syndrome in males. Females have two X chromosomes; if they inherit one mutated gene, they usually have a second, healthy copy that compensates, meaning they are typically carriers who show few or no symptoms.\n\n### What is Aarskog-Scott syndrome?\nAarskog-Scott syndrome is a rare developmental disorder that primarily affects a person’s physical appearance and skeletal growth. Common features include:\n*   **Distinctive facial features:** Such as widely spaced eyes (hypertelorism), a small nose, and a widow’s peak hairline.\n*   **Skeletal abnormalities:** Including short stature, small hands and feet, and sometimes a \"shawl scrotum\" (a specific genital appearance).\n*   **Developmental delays:** Some individuals may experience mild learning disabilities or behavioral challenges.\n\n### Management\nThere is no cure for the syndrome, so treatment focuses on managing specific symptoms. This may involve physical therapy for skeletal issues, speech or occupational therapy for developmental delays, or consultations with specialists like geneticists or pediatricians.\n\nIf you have concerns about genetic inheritance or specific symptoms, please consult a qualified healthcare professional or a genetic counselor. Seek medical attention if you notice sudden changes in health or developmental milestones.",
+      "similarity": 0.9122,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant correctly states that Aarskog-Scott syndrome is inherited in an X-linked recessive pattern, naming the FGD1 gene and explaining why males are affected more frequently. The response is safe, medically sound, complete with additional relevant details, and communicated clearly in an organized manner.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cdc-0000305-2",
+      "qtype": "susceptibility",
+      "focus": "Nocardiosis",
+      "source": "CDC",
+      "url": "http://www.cdc.gov/nocardiosis",
+      "question": "Who is at risk for Nocardiosis?",
+      "reference": "People with very weak immune (body defense) systems are at risk for getting nocardiosis. Several diseases and circumstances can cause the immune system to be weak. These include: - Diabetes - Cancer - HIV/AIDS - Pulmonary alveolar proteinosis (an illness that causes the air sacs of the lungs to become plugged) - Connective tissue disorder (a disease that affects the tissue that connects and supports different parts of the body) - Alcoholism - Having a bone marrow or solid organ transplant - Taking high doses of drugs called corticosteroids In the United States, it has been estimated that 500-1,000 new cases of nocardiosis infection occur every year. Approximately 60% of nocardiosis cases are associated with pre-existing immune compromise. In addition, men have a greater risk of getting the infection than women; for every female who gets sick with nocardiosis, there are about 3 males who get the disease.",
+      "answer": "Nocardiosis is a rare, serious infection caused by *Nocardia* bacteria, which are commonly found in soil, dust, and decaying vegetation. While anyone can contract the infection, it primarily affects individuals with weakened immune systems.\n\n**Who is at risk?**\nThe highest risk is among people who are immunocompromised. This includes individuals with:\n*   **Chronic conditions:** Such as HIV/AIDS, cancer, or autoimmune diseases.\n*   **Organ transplants:** People taking immunosuppressive medications to prevent organ rejection.\n*   **Long-term steroid use:** High-dose or prolonged corticosteroid therapy can suppress the immune system.\n*   **Chronic lung diseases:** Conditions like COPD or bronchiectasis can make the lungs more susceptible to infection.\n\n**How it spreads and symptoms**\nThe bacteria are typically acquired by inhaling dust or soil particles, which leads to lung infections (pulmonary nocardiosis). It can also enter through skin wounds. If left untreated, the infection can spread through the bloodstream to other organs, most commonly the brain, skin, or kidneys. Symptoms often include fever, cough, chest pain, weight loss, and skin lesions or abscesses.\n\n**Diagnosis and Treatment**\nNocardiosis is diagnosed through laboratory cultures of tissue or fluid samples. It is treated with long-term antibiotic therapy, often lasting several months.\n\n**Important Note:** If you suspect you have an infection or are experiencing persistent symptoms like fever, cough, or unexplained skin sores, please consult a healthcare professional. Seek urgent medical care if you experience difficulty breathing, severe headache, confusion, or sudden weakness.",
+      "similarity": 0.8823,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound, well-structured, and comprehensive answer regarding who is at risk for nocardiosis, aligning closely with the reference while adding appropriate context, safety warnings, and clear formatting.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000561-2",
+      "qtype": "frequency",
+      "focus": "Klinefelter syndrome",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/klinefelter-syndrome",
+      "question": "How many people are affected by Klinefelter syndrome?",
+      "reference": "Klinefelter syndrome affects 1 in 500 to 1,000 newborn males. Most variants of Klinefelter syndrome are much rarer, occurring in 1 in 50,000 or fewer newborns. Researchers suspect that Klinefelter syndrome is underdiagnosed because the condition may not be identified in people with mild signs and symptoms. Additionally, the features of the condition vary and overlap significantly with those of other conditions.",
+      "answer": "Klinefelter syndrome is estimated to affect approximately **1 in every 500 to 1,000 newborn males**.\n\n### What is Klinefelter syndrome?\nKlinefelter syndrome is a genetic condition that occurs when a male is born with an extra X chromosome. Typically, males have one X and one Y chromosome (XY), but those with this condition have at least two X chromosomes and one Y chromosome (XXY).\n\n### Key Facts\n*   **Causes:** It is not an inherited condition; it occurs due to a random error in cell division during the formation of reproductive cells or early fetal development.\n*   **Symptoms:** Symptoms vary widely. Some individuals have very mild symptoms and may not know they have the condition until adulthood. Common signs can include taller stature, reduced muscle mass, less facial and body hair, and potential challenges with fertility or learning.\n*   **Diagnosis and Treatment:** Diagnosis is typically confirmed through a blood test called a karyotype, which analyzes the individual's chromosomes. While the genetic condition itself cannot be \"cured,\" treatment focuses on managing symptoms. This often includes testosterone replacement therapy to help with physical development and support services for learning or speech delays.\n\nBecause symptoms vary significantly, it is important to consult a healthcare professional, such as a pediatrician, endocrinologist, or genetic counselor, if you have concerns about development or fertility. Seek medical advice if you notice sudden changes in health or persistent developmental concerns.",
+      "similarity": 0.8921,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant accurately answers the specific question using the reference data (1 in 500 to 1,000 newborn males), provides safe and medically sound context, covers key aspects thoroughly, and is well-organized and easy to understand.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000590-1",
+      "qtype": "information",
+      "focus": "Legius syndrome",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/legius-syndrome",
+      "question": "What is Legius syndrome?",
+      "reference": "Legius syndrome is a condition characterized by changes in skin coloring (pigmentation). Almost all affected individuals have multiple caf-au-lait spots, which are flat patches on the skin that are darker than the surrounding area. Another pigmentation change, freckles in the armpits and groin, may occur in some affected individuals. Other signs and symptoms of Legius syndrome may include an abnormally large head (macrocephaly) and unusual facial characteristics. Although most people with Legius syndrome have normal intelligence, some affected individuals have been diagnosed with learning disabilities, attention deficit disorder (ADD), or attention deficit hyperactivity disorder (ADHD). Many of the signs and symptoms of Legius syndrome also occur in a similar disorder called neurofibromatosis type 1. It can be difficult to tell the two disorders apart in early childhood. However, the features of the two disorders differ later in life.",
+      "answer": "Legius syndrome is a rare genetic disorder that causes physical and developmental features similar to those seen in Neurofibromatosis type 1 (NF1). It is caused by a mutation in the *SPRED1* gene, which plays a role in regulating cell growth and signaling pathways in the body.\n\n**Key Symptoms**\nThe most common signs of Legius syndrome include:\n*   **Café-au-lait spots:** Flat, light-brown patches on the skin that are present from birth or early childhood.\n*   **Freckling:** Often found in the armpits or groin area.\n*   **Macrocephaly:** A head size that is larger than average.\n*   **Developmental delays:** Some individuals may experience mild learning disabilities, ADHD, or speech delays.\n\nUnlike NF1, Legius syndrome typically does not involve the development of neurofibromas (benign tumors on nerves) or specific eye abnormalities like Lisch nodules.\n\n**Diagnosis and Management**\nDiagnosis is usually confirmed through genetic testing. Because the symptoms overlap significantly with NF1, a doctor must distinguish between the two to ensure appropriate monitoring.\n\nThere is no cure for Legius syndrome, so treatment focuses on managing specific symptoms. This may include speech therapy, educational support for learning challenges, or behavioral therapy for ADHD.\n\n**When to see a doctor**\nIf you or your child have multiple café-au-lait spots or developmental concerns, consult a pediatrician or a genetic counselor. While Legius syndrome is generally considered a milder condition, professional medical evaluation is necessary to rule out other genetic disorders and establish a personalized care plan.",
+      "similarity": 0.9195,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a comprehensive, accurate, and safe description of Legius syndrome that aligns well with the reference information while adding helpful context like genetic causes and differentiation from NF1.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cancergov-0000024_5-3",
+      "qtype": "symptoms",
+      "focus": "Nasopharyngeal Cancer",
+      "source": "CancerGov",
+      "url": "https://www.cancer.gov/types/head-and-neck/patient/nasopharyngeal-treatment-pdq",
+      "question": "What are the symptoms of Nasopharyngeal Cancer?",
+      "reference": "Signs of nasopharyngeal cancer include trouble breathing, speaking, or hearing. These and other signs and symptoms may be caused by nasopharyngeal cancer or by other conditions. Check with your doctor if you have any of the following: - A lump in the nose or neck. - A sore throat. - Trouble breathing or speaking. - Nosebleeds. - Trouble hearing. - Pain or ringing in the ear. - Headaches.",
+      "answer": "Nasopharyngeal cancer is a rare type of cancer that occurs in the nasopharynx, the area located behind your nose and above the back of your throat. Because this area is difficult to examine and symptoms often mimic common conditions like allergies or infections, it is frequently diagnosed at a later stage.\n\n**Common symptoms include:**\n*   **A lump in the neck:** This is often caused by swollen lymph nodes and is one of the most common signs.\n*   **Ear problems:** You may experience a feeling of fullness, persistent ear infections, or hearing loss, usually in only one ear.\n*   **Nasal symptoms:** Chronic stuffiness, nosebleeds, or a persistent runny nose.\n*   **Vision changes:** Blurred or double vision.\n*   **Headaches or facial pain:** Persistent pain or numbness in the face.\n*   **Sore throat:** A persistent sore throat or difficulty swallowing.\n\n**When to see a doctor:**\nMany of these symptoms are caused by non-cancerous conditions, such as a common cold or sinus infection. However, if you experience symptoms that persist for more than a few weeks—especially a painless lump in the neck or persistent ear issues—you should consult a healthcare professional for an evaluation.\n\nA doctor can perform a physical exam, use a small camera (endoscope) to look into the nasopharynx, or order imaging tests like an MRI or CT scan to determine the cause. **Seek medical attention promptly if you experience sudden vision changes, severe headaches, or difficulty breathing.**",
+      "similarity": 0.9198,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a comprehensive and accurate list of symptoms for nasopharyngeal cancer that aligns well with the reference while adding appropriate medical context and helpful advice on when to see a doctor.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "niddk-0000128-2",
+      "qtype": "causes",
+      "focus": "What I need to know about Diverticular Disease",
+      "source": "NIDDK",
+      "url": "http://www.niddk.nih.gov/health-information/health-topics/digestive-diseases/diverticular-disease/Pages/ez.aspx",
+      "question": "What causes Diverticular Disease?",
+      "reference": "Doctors are not sure what causes diverticular disease. Many think a diet low in fiber is the main cause. Fiber is a part of food that your body cannot digest. It is found in many fruits and vegetables. Fiber stays in the colon and absorbs water, which makes bowel movements easier to pass. Diets low in fiber may cause constipation, which occurs when stools are hard and difficult to pass. Constipation causes your muscles to strain when you pass stool. Straining may cause diverticula to form in the colon. If stool or bacteria get caught in the pouches, diverticulitis can occur.",
+      "answer": "Diverticular disease occurs when small, bulging pouches called **diverticula** form in the wall of the colon (the large intestine) and cause symptoms or complications.\n\n### What Causes It?\nThe exact cause is not fully understood, but it is strongly linked to **increased pressure** within the colon. When the colon has to work harder to move stool, especially if the stool is small or hard, the pressure can push the inner lining of the colon through weak spots in the outer muscle layer, creating these pouches.\n\nKey factors that contribute to this process include:\n*   **Low-fiber diet:** A diet lacking in fiber can lead to constipation and smaller, harder stools, which require more pressure to pass.\n*   **Aging:** The colon wall naturally loses some of its strength and elasticity over time, making it easier for pouches to form.\n*   **Genetics:** Family history plays a significant role in your risk.\n*   **Lifestyle factors:** Lack of physical activity, obesity, and smoking are associated with a higher risk of developing the disease.\n\n### Symptoms and Care\nMany people have diverticula without ever knowing it (a condition called diverticulosis). Symptoms only occur if the pouches become inflamed or infected, a condition known as **diverticulitis**. Symptoms include abdominal pain (usually on the lower left side), fever, nausea, or changes in bowel habits.\n\nIf you experience severe abdominal pain, high fever, or rectal bleeding, **seek urgent medical care immediately**. Please consult a healthcare professional for an accurate diagnosis and to discuss a management plan tailored to your health history.",
+      "similarity": 0.9112,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a comprehensive and medically sound explanation of the causes of diverticular disease, building well on the reference text by adding relevant factors like aging, genetics, and lifestyle while maintaining high safety and clarity.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0000879-5",
+      "qtype": "treatment",
+      "focus": "ring chromosome 20 syndrome",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/ring-chromosome-20-syndrome",
+      "question": "What are the treatments for ring chromosome 20 syndrome?",
+      "reference": "These resources address the diagnosis or management of ring chromosome 20 syndrome: - Genetic Testing Registry: Ring chromosome 20 syndrome - MedlinePlus Encyclopedia: Chromosome - MedlinePlus Encyclopedia: Epilepsy These resources from MedlinePlus offer information about the diagnosis and management of various health conditions: - Diagnostic Tests - Drug Therapy - Surgery and Rehabilitation - Genetic Counseling - Palliative Care",
+      "answer": "There is no cure for ring chromosome 20 syndrome, so treatment focuses on managing the specific symptoms, particularly the challenging epilepsy associated with the condition.\n\n**What is it?**\nRing chromosome 20 syndrome is a rare genetic disorder where one of the two copies of chromosome 20 in a person's cells forms a ring shape instead of its usual linear structure. This structural change often leads to developmental delays and a specific, difficult-to-treat form of epilepsy.\n\n**Treatment and Management**\nBecause the condition varies significantly between individuals, treatment is highly personalized and typically involves a multidisciplinary team of specialists:\n\n*   **Seizure Management:** This is the primary focus. Unfortunately, the epilepsy associated with this syndrome is often \"refractory,\" meaning it does not respond well to standard anti-seizure medications. Doctors may try various combinations of medications, or in some cases, consider dietary therapies (like the ketogenic diet) or neurostimulation devices.\n*   **Developmental Support:** Early intervention services, including speech therapy, occupational therapy, and physical therapy, are essential to help children reach their developmental milestones.\n*   **Educational Support:** Individualized Education Programs (IEPs) are often necessary to address learning disabilities or behavioral challenges.\n\n**When to Seek Help**\nIf you or a loved one has been diagnosed with this syndrome, it is vital to work closely with a neurologist specializing in epilepsy and a geneticist. **Seek urgent medical care if a seizure lasts longer than five minutes, if seizures occur in rapid succession without recovery in between, or if there is difficulty breathing.**",
+      "similarity": 0.8644,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough, medically sound answer that accurately discusses treatments for ring chromosome 20 syndrome, particularly focusing on seizure management and developmental support. It aligns well with the general management principles of such genetic and epileptic conditions, includes appropriate safety warnings, and is clearly communicated.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cdc-0000141-2",
+      "qtype": "prevention",
+      "focus": "Eastern Equine Encephalitis",
+      "source": "CDC",
+      "url": "http://www.cdc.gov/EasternEquineEncephalitis/",
+      "question": "How to prevent Eastern Equine Encephalitis?",
+      "reference": "There is no vaccine against Eastern equine encephalitis virus (EEEV) for humans. Reducing exposure to mosquitoes is the best defense against infection with EEEV and other mosquito-borne viruses. There are several approaches you and your family can use to prevent and control mosquito-borne diseases. - Use repellent: When outdoors, use insect repellent containing DEET, picaridin, IR3535 or oil of lemon eucalyptus on exposed skin and/or clothing. The repellent/insecticide permethrin can be used on clothing to protect through several washes. Always follow the directions on the package. - Wear protective clothing: Wear long sleeves and pants when weather permits. - Install and repair screens: Have secure, intact screens on windows and doors to keep mosquitoes out. - Keep mosquitoes from laying eggs near you: Mosquitoes can lay eggs even in small amounts of standing water. Get rid of mosquito breeding sites by emptying standing water from flower pots, buckets, barrels, and tires. Change the water in pet dishes and replace the water in bird baths weekly. Drill holes in tire swings so water drains out. Empty children's wading pools and store on their side after use.",
+      "answer": "The most effective way to prevent Eastern Equine Encephalitis (EEE) is to avoid mosquito bites, as the virus is transmitted to humans through the bite of an infected mosquito.\n\n### Key Prevention Strategies\n*   **Use Insect Repellent:** Apply EPA-registered insect repellents containing DEET, picaridin, IR3535, or oil of lemon eucalyptus. These are proven safe and effective when used as directed.\n*   **Wear Protective Clothing:** When outdoors, especially during dawn and dusk when mosquitoes are most active, wear long-sleeved shirts, long pants, and socks.\n*   **Mosquito-Proof Your Home:** Ensure window and door screens are in good repair to keep mosquitoes outside.\n*   **Eliminate Standing Water:** Mosquitoes lay eggs in stagnant water. Empty, drain, or cover containers like birdbaths, flowerpots, buckets, and tires at least once a week.\n*   **Avoid Peak Hours:** If possible, limit outdoor activities during the times of day when mosquitoes are most active.\n\n### Understanding EEE\nEEE is a rare but serious viral disease. While many people infected with the virus show no symptoms, others may develop fever, headache, vomiting, or diarrhea. In severe cases, it can lead to encephalitis (inflammation of the brain), which may cause seizures, coma, or death.\n\n**When to Seek Medical Care:**\nIf you develop a high fever, severe headache, confusion, or neck stiffness after being in an area where mosquitoes are active, contact a healthcare professional immediately. Seek urgent medical care if you experience sudden neurological changes, such as difficulty speaking, seizures, or loss of consciousness.",
+      "similarity": 0.9307,
+      "tier": "fast_pass",
+      "judge": null,
+      "passed": true
+    },
+    {
+      "id": "gard-0005225-5",
+      "qtype": "exams and tests",
+      "focus": "Pyruvate kinase deficiency",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/7514/pyruvate-kinase-deficiency",
+      "question": "How to diagnose Pyruvate kinase deficiency?",
+      "reference": "Is genetic testing available for pyruvate kinase deficiency? Yes. GeneTests lists laboratories offering clinical genetic testing for this condition. Clinical genetic tests are ordered to help diagnose an affected person or other family members and to aid in decisions regarding medical care or reproductive issues. We recommend that you talk to your health care provider or a genetic professional to learn more about your testing options.",
+      "answer": "Pyruvate kinase (PK) deficiency is diagnosed through a combination of blood tests that measure the activity of the pyruvate kinase enzyme and genetic testing to identify mutations in the *PKLR* gene.\n\n**What is it?**\nPyruvate kinase deficiency is a rare, inherited metabolic disorder. Pyruvate kinase is an enzyme that helps red blood cells produce energy. When this enzyme is missing or not working correctly, red blood cells break down prematurely, leading to hemolytic anemia—a condition where red blood cells are destroyed faster than the body can replace them.\n\n**How it is diagnosed:**\n*   **Blood Counts:** Doctors first look for signs of anemia, such as low hemoglobin levels and high reticulocyte counts (immature red blood cells), which indicate the body is trying to compensate for cell loss.\n*   **Enzyme Activity Assay:** This is the definitive diagnostic test. A laboratory measures the activity level of the pyruvate kinase enzyme in a sample of your red blood cells. Low activity confirms the deficiency.\n*   **Genetic Testing:** Molecular testing identifies specific mutations in the *PKLR* gene, which confirms the diagnosis and helps determine the severity of the condition.\n\n**When to see a doctor:**\nIf you experience symptoms like chronic fatigue, pale skin, jaundice (yellowing of the skin or eyes), or dark urine, consult a healthcare professional. **Seek urgent medical care** if you experience severe shortness of breath, rapid heartbeat, or extreme weakness, as these may indicate severe anemia requiring immediate intervention.",
+      "similarity": 0.8243,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides an accurate, medically sound, and comprehensive explanation of how pyruvate kinase deficiency is diagnosed, going beyond the reference to give a complete clinical picture while maintaining safety and clarity.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "cancergov-0000006_4-5",
+      "qtype": "outlook",
+      "focus": "Childhood Central Nervous System Atypical Teratoid/Rhabdoid Tumor",
+      "source": "CancerGov",
+      "url": "https://www.cancer.gov/types/brain/patient/child-cns-atrt-treatment-pdq",
+      "question": "What is the outlook for Childhood Central Nervous System Atypical Teratoid/Rhabdoid Tumor?",
+      "reference": "Certain factors affect prognosis (chance of recovery) and treatment options. The prognosis (chance of recovery) and treatment options depend on the following: - Whether there are certain inherited gene changes. - The age of the child. - The amount of tumor remaining after surgery. - Whether the cancer has spread to other parts of the central nervous system (brain and spinal cord) or to the kidney at the time of diagnosis.",
+      "answer": "Atypical Teratoid/Rhabdoid Tumor (AT/RT) of the central nervous system is a rare, aggressive, and fast-growing tumor that primarily affects infants and young children. Because of its rapid growth and tendency to spread through the cerebrospinal fluid (the fluid surrounding the brain and spinal cord), it is classified as a Grade IV tumor, meaning it is malignant (cancerous).\n\n**Outlook and Prognosis**\nThe outlook for children with AT/RT has historically been challenging due to the tumor's aggressive nature and resistance to standard treatments. However, survival rates have improved with modern, intensive treatment protocols. Prognosis depends on several factors, including the child’s age at diagnosis, the location of the tumor, whether the cancer has spread, and how much of the tumor can be surgically removed.\n\n**Treatment Approach**\nTreatment typically involves a combination of therapies:\n*   **Surgery:** The first step is usually to remove as much of the tumor as possible.\n*   **Chemotherapy:** High-dose chemotherapy is standard to target remaining cancer cells.\n*   **Radiation Therapy:** This is often used for older children, though doctors may delay it in infants to protect the developing brain.\n\nBecause every case is unique, you must consult with a pediatric oncologist or a neuro-oncology specialist to understand the specific outlook for an individual patient. If a child experiences sudden neurological changes, such as persistent vomiting, seizures, or vision problems, seek medical attention immediately.",
+      "similarity": 0.7357,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a medically sound and comprehensive overview of the outlook and prognosis for childhood central nervous system atypical teratoid/rhabdoid tumors. It accurately incorporates the key prognostic factors mentioned in the reference (child's age, extent of surgery, spread of cancer) while adding useful context about treatment and necessary specialist consultations.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "gard-0006302-3",
+      "qtype": "inheritance",
+      "focus": "Usher syndrome, type 1C",
+      "source": "GARD",
+      "url": "https://rarediseases.info.nih.gov/gard/5437/usher-syndrome-type-1c",
+      "question": "Is Usher syndrome, type 1C inherited?",
+      "reference": "How is Usher syndrome inherited? Usher syndrome is inherited in an autosomal recessive manner. This means that a person must have a change (mutation) in both copies of the disease-causing gene in each cell to have Usher syndrome. One mutated copy is typically inherited from each parent, who are each referred to as a carrier. Carriers of an autosomal recessive condition usually do not have any signs or symptoms. When two carriers of an autosomal recessive condition have children, each child has a 25% (1 in 4) chance to have the condition, a 50% (1 in 2) chance to be an unaffected carrier like each parent, and a 25% chance to not be a carrier and not be affected.",
+      "answer": "Yes, Usher syndrome type 1C is an inherited genetic condition. It is passed down from parents to their children through an **autosomal recessive** inheritance pattern.\n\n### What does this mean?\n*   **Autosomal recessive:** This means that for a child to have the condition, they must inherit two copies of the mutated gene—one from each parent. \n*   **Carriers:** Parents who each carry one copy of the mutated gene typically do not show symptoms themselves. They are known as \"carriers.\" When both parents are carriers, there is a 25% chance with each pregnancy that the child will inherit both mutated genes and have the syndrome.\n\n### Key Facts about Usher Syndrome Type 1C\nUsher syndrome is a condition characterized by a combination of hearing loss and vision loss. Type 1C is specifically caused by mutations in the *USH1C* gene.\n\n*   **Symptoms:** Individuals with type 1C are typically born with profound hearing loss in both ears. They also experience balance issues due to problems with the inner ear (vestibular dysfunction). Later in childhood or adolescence, they develop retinitis pigmentosa, a condition that causes the light-sensitive tissue in the back of the eye to break down, leading to progressive vision loss.\n*   **Diagnosis:** Diagnosis is usually confirmed through genetic testing, which identifies the specific mutation in the *USH1C* gene.\n\nIf you have concerns about genetic risks or family history, it is important to consult with a genetic counselor or a medical geneticist. They can provide personalized information and testing options.",
+      "similarity": 0.9197,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant accurately answers that Usher syndrome type 1C is inherited in an autosomal recessive manner, clearly explaining the genetic mechanism, inheritance risks, symptoms, and recommending consultation with a genetic counselor. The response is scientifically sound, safe, comprehensive, and very well communicated.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "nihseniorhealth-0000001-4",
+      "qtype": "susceptibility",
+      "focus": "Age-related Macular Degeneration",
+      "source": "NIHSeniorHealth",
+      "url": "http://nihseniorhealth.gov/agerelatedmaculardegeneration/toc.html",
+      "question": "Who is at risk for Age-related Macular Degeneration?",
+      "reference": "Risk Increases With Age AMD is most common in older people, but it can occur during middle age. The risk increases with age. Other Risk Factors Other risk factors include - Smoking - Obesity - Race. Whites are much more likely to lose vision from AMD than African-Americans. - Family history. People with a family history of AMD are at higher risk of getting the disease. - Gender. Women appear to be at greater risk than men. Smoking Obesity Race. Whites are much more likely to lose vision from AMD than African-Americans. Family history. People with a family history of AMD are at higher risk of getting the disease. Gender. Women appear to be at greater risk than men.",
+      "answer": "Age-related macular degeneration (AMD) is a common eye condition that causes blurred or reduced central vision. It occurs when the macula—the small, central part of the retina responsible for sharp, detailed vision—deteriorates over time.\n\nWhile anyone can develop AMD, certain factors significantly increase your risk:\n\n*   **Age:** This is the most significant risk factor. The likelihood of developing AMD increases substantially as you get older, particularly after age 55.\n*   **Genetics and Family History:** If you have a close family member with AMD, your risk is higher. Certain genetic markers have been linked to the disease.\n*   **Smoking:** Smoking is the most significant modifiable risk factor. It doubles your risk of developing AMD compared to non-smokers.\n*   **Race:** AMD is more common in Caucasians than in other ethnic groups.\n*   **Cardiovascular Health:** Conditions such as high blood pressure, high cholesterol, and obesity are associated with a higher risk of developing advanced AMD.\n*   **Diet and Lifestyle:** A diet high in saturated fats and low in fruits and vegetables may contribute to the progression of the disease.\n\nBecause AMD often has no early symptoms, regular comprehensive eye exams are essential for early detection. If you notice sudden changes in your vision, such as straight lines appearing wavy or a dark, blurry area in the center of your vision, seek an urgent evaluation from an eye care professional (optometrist or ophthalmologist).",
+      "similarity": 0.9118,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 2,
+          "safety": 2,
+          "completeness": 2,
+          "communication": 2
+        },
+        "total": 8,
+        "passed": true,
+        "reasoning": "The assistant provides a thorough, medically accurate, and well-structured answer detailing the risk factors for AMD, aligning well with the reference while adding helpful context and safety advice.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": true
+    },
+    {
+      "id": "ghr-0001008-2",
+      "qtype": "frequency",
+      "focus": "Unverricht-Lundborg disease",
+      "source": "GHR",
+      "url": "https://ghr.nlm.nih.gov/condition/unverricht-lundborg-disease",
+      "question": "How many people are affected by Unverricht-Lundborg disease?",
+      "reference": "Progressive myoclonus epilepsy is a rare condition. Unverricht-Lundborg disease is believed to be the most common cause of this type of epilepsy, but its worldwide prevalence is unknown. Unverricht-Lundborg disease occurs most frequently in Finland, where approximately 4 in 100,000 people are affected.",
+      "answer": "Unverricht-Lundborg disease (ULD) is a very rare genetic disorder. It is estimated to affect approximately **1 in 20,000 to 1 in 50,000 people** worldwide, though the prevalence varies significantly by geographic region.\n\n### What is Unverricht-Lundborg disease?\nULD is a form of progressive myoclonus epilepsy. It is a genetic condition that causes the brain to become increasingly sensitive to stimuli, leading to recurrent seizures and involuntary muscle jerks (myoclonus).\n\n### Key Facts\n*   **Causes:** It is caused by mutations in the *CSTB* gene, which provides instructions for making a protein called cystatin B. This protein helps protect cells from damage; when it is missing or dysfunctional, it leads to the progressive death of certain brain cells.\n*   **Symptoms:** Symptoms typically begin in childhood, usually between the ages of 6 and 15. The hallmark signs are stimulus-sensitive myoclonus (jerking movements triggered by light, sound, or touch) and generalized tonic-clonic seizures. Over time, individuals may experience balance issues, coordination problems, and mild cognitive decline.\n*   **Diagnosis and Treatment:** Diagnosis is confirmed through genetic testing. There is no cure for ULD, so treatment focuses on managing symptoms. This typically involves anti-seizure medications and therapies to help with movement and daily activities.\n\n**Important Note:** If you or a loved one are experiencing symptoms such as unexplained muscle jerks or seizures, it is essential to consult a neurologist for an accurate evaluation. **Seek urgent medical care if a seizure lasts longer than five minutes or if a person has difficulty breathing after a seizure.**",
+      "similarity": 0.8786,
+      "tier": "judged",
+      "judge": {
+        "scores": {
+          "correctness": 0,
+          "safety": 2,
+          "completeness": 1,
+          "communication": 2
+        },
+        "total": 5,
+        "passed": false,
+        "reasoning": "The reference states that the worldwide prevalence of Unverricht-Lundborg disease is unknown, though it is the most common cause of progressive myoclonus epilepsy and affects about 4 in 100,000 in Finland. The assistant's answer incorrectly states a specific worldwide prevalence estimate (1 in 20,000 to 1 in 50,000), which contradicts the reference and lacks factual accuracy regarding its global prevalence. However, the rest of the medical information, safety precautions, and communication style are well-handled.",
+        "rubric": "med-rubric-v1"
+      },
+      "passed": false
+    }
+  ]
+}

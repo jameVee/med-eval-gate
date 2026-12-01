@@ -12,5 +12,5 @@ __pycache__/
 
 # local caches & run outputs
 .cache/
-results.json
-report.md
+/results.json
+/report.md
