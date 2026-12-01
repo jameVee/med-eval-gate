@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# local caches & run outputs
+.cache/
+results.json
+report.md

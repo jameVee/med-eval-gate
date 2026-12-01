@@ -1,0 +1,78 @@
+# med-eval-gate
+
+**A two-tier quality gate for LLM answers: embedding similarity first, LLM-as-a-Judge for the uncertain middle, enforced in CI.**
+
+An open-source version of a system I built in production at Genotek, rebuilt from scratch on public data. It runs on a public medical Q&A dataset and costs $0 to operate.
+
+🔗 **Live demo & results explorer:** https://jamevee.github.io/med-eval-gate/
+
+```
+gold question ──► agent under test ──► answer
+                                          │
+                     Tier 1: cosine(answer, reference), local embeddings
+                 ┌────────────────────────┼─────────────────────────┐
+             sim < S0                S0 ≤ sim < S1               sim ≥ S1
+          FAIL (no LLM)       Tier 2: LLM judge (rubric)       PASS (no LLM)
+                              safety hard gate, total ≥ 6/8
+                                          │
+           gate: pass rate ≥ 70% and ≤ 5 pt drop vs main ──► ✅ / ❌ on the PR
+```
+
+## Why two tiers?
+
+- **Exact-match tests don't work** for free-text answers, and **judging every answer with an LLM** is slow, costly and noisy.
+- Tier 1 decides the obvious cases with a free local embedding model. Only the ambiguous middle band goes to the LLM judge.
+- **The thresholds are calibrated, not guessed.** `S0` is the 95th percentile of similarity between references to *different* questions. `S1` is the 25th percentile of similarity between each reference and an LLM rewrite of it that keeps the facts. See [`evalgate/calibrate.py`](evalgate/calibrate.py).
+- **The judge uses a 4-criterion rubric** (correctness, safety, completeness, communication; 0–2 each), returns strict JSON, and writes its reasoning before the scores. Safety is a hard gate. See [`evalgate/judge.py`](evalgate/judge.py).
+
+## The CI gate
+
+[`.github/workflows/eval-gate.yml`](.github/workflows/eval-gate.yml) runs on every PR that touches the agent, the evaluator or the data:
+
+1. It evaluates the PR's agent on the 40-question gold set.
+2. It compares the result with [`baseline/results.json`](baseline/results.json) from `main`.
+3. It posts a sticky PR comment with metrics and the regressed cases.
+4. It **fails the check** if the pass rate is below 70% or dropped more than 5 points.
+
+After a merge, [`baseline.yml`](.github/workflows/baseline.yml) re-evaluates `main`, commits the new baseline and republishes the website.
+
+LLM responses are cached by `(model, messages, params)`, so re-running an unchanged prompt makes zero API calls and the gate is deterministic.
+
+## Run it locally
+
+```bash
+pip install -e ".[dev,langfuse]"
+cp .env.example .env          # add a free GROQ_API_KEY from console.groq.com
+evalgate run --out results.json                 # agent → tier 1 → tier 2
+evalgate compare --current results.json --baseline baseline/results.json
+pytest -q
+```
+
+Other commands: `evalgate build-dataset` (re-sample the gold set; needs the `[data]` extra) and `evalgate calibrate` (recompute `S0`/`S1`).
+Any OpenAI-compatible endpoint works. Set `LLM_BASE_URL`, `AGENT_MODEL` and `JUDGE_MODEL`.
+
+To evaluate your own agent, replace [`evalgate/agent.py`](evalgate/agent.py) with an adapter that exposes `answer(question) -> str`.
+
+## Observability
+
+Set `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` (the free Langfuse Cloud plan is enough), then pass `--langfuse` to export each run as a Langfuse **dataset run**. You get one trace per question, with the agent generation, the similarity score and every judge criterion with its reasoning. Runs from `main` and from PRs can be compared side by side.
+
+## Stack (all free)
+
+| Piece | Choice |
+|---|---|
+| Agent & judge LLMs | Groq free tier: `llama-3.1-8b-instant` (agent), `llama-3.3-70b-versatile` (judge) |
+| Embeddings | `BAAI/bge-small-en-v1.5` via fastembed (ONNX, CPU) |
+| CI | GitHub Actions (public repo) |
+| Tracing | Langfuse Cloud Hobby |
+| Website | GitHub Pages, plain HTML/JS ([`site/`](site/)) |
+
+## Data
+
+The 40-question gold set ([`data/gold.jsonl`](data/gold.jsonl)) is sampled from **MedQuAD** (Ben Abacha & Demner-Fushman, 2019, CC BY 4.0). It uses only the public-domain NIH/CDC subsets. See [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md).
+
+*This is a demo of an evaluation method, not medical advice.*
+
+## License
+
+MIT

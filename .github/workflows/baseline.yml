@@ -1,0 +1,79 @@
+name: baseline
+
+# Re-evaluates main after a merge and commits the new baseline the PR gate compares against.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "agent/**"
+      - "evalgate/**"
+      - "data/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: baseline
+  cancel-in-progress: false
+
+env:
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+  LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+  LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST || 'https://cloud.langfuse.com' }}
+  FASTEMBED_CACHE_PATH: .cache/fastembed
+  HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check API key
+        id: key
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::warning::GROQ_API_KEY secret is not set; skipping the baseline run."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - if: steps.key.outputs.ok == 'true'
+        run: pip install -e ".[langfuse]"
+
+      - uses: actions/cache@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          path: .cache
+          key: evalgate-${{ github.run_id }}
+          restore-keys: evalgate-
+
+      - name: Calibrate thresholds (first run only)
+        if: steps.key.outputs.ok == 'true' && hashFiles('data/thresholds.json') == ''
+        run: evalgate calibrate
+
+      - name: Evaluate main
+        if: steps.key.outputs.ok == 'true'
+        run: evalgate run --out baseline/results.json --langfuse --label "main" --run-name "main-${GITHUB_SHA::7}"
+
+      - name: Commit baseline and website data
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          cp baseline/results.json site/data/results.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add baseline/results.json site/data/results.json data/thresholds.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update evaluation baseline [skip ci]"
+          git push

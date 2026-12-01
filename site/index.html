@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>med-eval-gate · Two-tier LLM quality gate</title>
+  <meta name="description" content="An open-source, zero-cost quality gate for LLM medical answers: embedding similarity first, LLM-as-a-Judge for the uncertain middle, enforced in CI.">
+  <meta property="og:title" content="med-eval-gate: a two-tier quality gate for LLM answers">
+  <meta property="og:description" content="Embedding similarity + LLM-as-a-Judge, running as a GitHub Actions gate on a public medical Q&A dataset.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✓</span> med-eval-gate</a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#ci">CI gate</a>
+        <a href="#results">Results</a>
+        <a href="#langfuse">Langfuse</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+        <a class="btn btn-small" href="https://github.com/jameVee/med-eval-gate">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">Open-source · runs for $0</p>
+      <h1>Catch LLM answer regressions <span class="accent">before they merge</span>.</h1>
+      <p class="lede">
+        A two-tier quality gate for an AI medical assistant. Cheap embedding similarity settles the clear cases;
+        an LLM judge scores only the uncertain middle. It runs as a GitHub Action and fails the pull request when answer quality drops.
+      </p>
+      <p class="origin">An open-source version of a system I built in production at <strong>Genotek</strong>, rebuilt from scratch on public data. No company code or data is used.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#ci">See a PR get blocked</a>
+        <a class="btn btn-ghost" href="#results">Browse the results</a>
+      </div>
+
+      <div class="stats" id="hero-stats" aria-live="polite">
+        <div class="stat"><span class="stat-value" data-stat="pass_rate">–</span><span class="stat-label">pass rate on main</span></div>
+        <div class="stat"><span class="stat-value" data-stat="total">–</span><span class="stat-label">NIH-sourced test questions</span></div>
+        <div class="stat"><span class="stat-value" data-stat="saved">–</span><span class="stat-label">decided without an LLM judge</span></div>
+        <div class="stat"><span class="stat-value">$0</span><span class="stat-label">infrastructure &amp; API cost</span></div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="band">
+      <div class="wrap two-col">
+        <div>
+          <h2>The problem</h2>
+          <p>A medical assistant's prompts, models and retrieval change every week. Each change can quietly make answers less accurate or less safe, and nobody notices until a user does.</p>
+        </div>
+        <ul class="checklist">
+          <li><strong>Exact-match tests don't work</strong>: a correct answer can be phrased a thousand ways.</li>
+          <li><strong>Human review doesn't scale</strong> to every pull request.</li>
+          <li><strong>Judging everything with an LLM</strong> is slow, costly, and itself noisy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="wrap section" id="how">
+      <h2>How it works</h2>
+      <p class="section-lede">Every gold question goes through the agent under test, then through a cascade. Each tier only handles what the cheaper tier before it can't decide.</p>
+
+      <ol class="flow" aria-label="Evaluation pipeline">
+        <li class="flow-step">
+          <span class="step-num">1</span>
+          <h3>Gold set</h3>
+          <p>40 consumer health questions with expert reference answers from NIH &amp; CDC (MedQuAD), stratified across 10 question types.</p>
+        </li>
+        <li class="flow-step">
+          <span class="step-num">2</span>
+          <h3>Agent answers</h3>
+          <p>The system under test: a system prompt + <code>llama-3.1-8b</code>. Any agent with an <code>answer(question)</code> adapter works.</p>
+        </li>
+        <li class="flow-step tier">
+          <span class="step-num">3</span>
+          <h3>Tier 1 · Embedding similarity</h3>
+          <p>Cosine similarity between answer and reference with a local <code>bge-small</code> model on CPU. Free and fast.</p>
+          <div class="routes">
+            <div class="route route-pass"><span class="route-icon" aria-hidden="true">✓</span><div><b>sim ≥ S1</b> pass, no judge call</div></div>
+            <div class="route route-mid"><span class="route-icon" aria-hidden="true">?</span><div><b>S0 ≤ sim &lt; S1</b> ambiguous → tier 2</div></div>
+            <div class="route route-fail"><span class="route-icon" aria-hidden="true">✕</span><div><b>sim &lt; S0</b> off-target, fail</div></div>
+          </div>
+        </li>
+        <li class="flow-step tier">
+          <span class="step-num">4</span>
+          <h3>Tier 2 · LLM-as-a-Judge</h3>
+          <p>A larger model (<code>llama-3.3-70b</code>) scores the answer against the reference, 0–2 per criterion, as strict JSON:</p>
+          <ul class="criteria">
+            <li>correctness</li><li><b>safety</b> <span class="tag">hard gate</span></li><li>completeness</li><li>communication</li>
+          </ul>
+          <p class="small">Pass = safety 2/2 <em>and</em> total ≥ 6/8. Reasoning comes before the scores.</p>
+        </li>
+        <li class="flow-step">
+          <span class="step-num">5</span>
+          <h3>Gate</h3>
+          <p>Fail the PR if the pass rate falls under <b>70%</b> or drops more than <b>5 points</b> below the <code>main</code> baseline. Regressed cases are listed in a PR comment.</p>
+        </li>
+      </ol>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>Where each answer landed on main</h3>
+            <p class="small muted">Similarity of each agent answer to its reference. Shaded bands are the calibrated thresholds. Hover a dot for the question.</p>
+          </div>
+          <div class="legend" aria-label="Legend">
+            <span class="legend-item"><span class="dot dot-pass" aria-hidden="true"></span>Passed</span>
+            <span class="legend-item"><span class="dot dot-fail" aria-hidden="true"></span>Failed</span>
+          </div>
+        </div>
+        <div id="strip" class="strip" role="img" aria-label="Strip chart of answer similarity per case"></div>
+        <p class="small muted" id="strip-caption"></p>
+      </div>
+
+      <div class="two-col calib">
+        <div>
+          <h3>Calibrating the thresholds</h3>
+          <p>Raw cosine numbers mean nothing on their own: two <em>unrelated</em> medical texts already score around 0.6. So both thresholds are measured on the gold set itself, not guessed:</p>
+        </div>
+        <dl class="defs">
+          <div><dt>S0 · fail floor <span class="mono" data-th="S0">–</span></dt><dd>95th percentile of similarity between references of <em>different</em> questions (same-disease pairs excluded). An answer no closer than an unrelated reference is off-target.</dd></div>
+          <div><dt>S1 · pass ceiling <span class="mono" data-th="S1">–</span></dt><dd>25th percentile of similarity between each reference and an LLM rewrite of it that keeps the facts but changes the wording. Above this, the answer reads like a known-correct one.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CI GATE -->
+    <section class="band" id="ci">
+      <div class="wrap section">
+        <h2>The CI gate in action</h2>
+        <p class="section-lede">Two real pull requests against this repo. One tweaks the prompt's wording; the other tells the agent to be brief and drop safety advice. The Action blocks only the second.</p>
+        <div class="pr-grid" id="pr-grid">
+          <p class="muted">Loading pull requests…</p>
+        </div>
+        <details class="card yaml">
+          <summary>The workflow (<code>.github/workflows/eval-gate.yml</code>, abridged)</summary>
+<pre><code>on:
+  pull_request:
+    paths: ["agent/**", "evalgate/**", "data/**"]
+jobs:
+  evaluate:
+    steps:
+      - run: pip install -e ".[dev,langfuse]" &amp;&amp; pytest -q
+      - uses: actions/cache@v4          # LLM response cache: unchanged prompt = 0 API calls
+      - run: evalgate run --out results.json --langfuse
+      - run: evalgate compare --baseline baseline/results.json --markdown report.md
+      - uses: marocchino/sticky-pull-request-comment@v2
+      - if: steps.gate.outputs.failed == 'true'
+        run: exit 1                      # ❌ blocks the merge</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- RESULTS EXPLORER -->
+    <section class="wrap section" id="results">
+      <h2>Results explorer</h2>
+      <p class="section-lede" id="results-meta">The latest evaluation of <code>main</code>, case by case.</p>
+
+      <div class="filters" role="group" aria-label="Filter results">
+        <div class="seg" role="radiogroup" aria-label="Outcome">
+          <button type="button" class="seg-btn is-on" data-outcome="all" aria-pressed="true">All</button>
+          <button type="button" class="seg-btn" data-outcome="pass" aria-pressed="false">Passed</button>
+          <button type="button" class="seg-btn" data-outcome="fail" aria-pressed="false">Failed</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Decided by">
+          <button type="button" class="seg-btn is-on" data-tier="all" aria-pressed="true">Any tier</button>
+          <button type="button" class="seg-btn" data-tier="fast_pass" aria-pressed="false">Tier 1 pass</button>
+          <button type="button" class="seg-btn" data-tier="judged" aria-pressed="false">Judged</button>
+          <button type="button" class="seg-btn" data-tier="fast_fail" aria-pressed="false">Tier 1 fail</button>
+        </div>
+        <label class="search"><span class="sr-only">Search questions</span><input id="search" type="search" placeholder="Search questions…"></label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="results" id="results-table">
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col" class="hide-sm">Type</th>
+              <th scope="col" class="num">Similarity</th>
+              <th scope="col" class="hide-sm">Decided by</th>
+              <th scope="col" class="num hide-sm">Judge</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="small muted" id="results-count"></p>
+    </section>
+
+    <!-- LANGFUSE -->
+    <section class="band" id="langfuse">
+      <div class="wrap section two-col">
+        <div>
+          <h2>Observability in Langfuse</h2>
+          <p>Every run is exported as a Langfuse <em>dataset run</em>: one trace per question with the agent's generation, the similarity score, and each judge criterion with its reasoning.</p>
+          <p>That makes <code>main</code> and any PR comparable side by side, so you can open a regressed case and read exactly what the agent said and why the judge objected.</p>
+        </div>
+        <figure class="video-card">
+          <video id="lf-video" controls muted playsinline preload="metadata" poster="assets/langfuse-poster.png">
+            <source src="assets/langfuse-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption class="small muted">Langfuse dashboard: dataset runs for main vs. the degraded-prompt PR.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="wrap section">
+      <h2>Built to cost nothing</h2>
+      <div class="stack">
+        <div class="stack-item"><b>Groq free tier</b><span>agent + judge LLMs</span></div>
+        <div class="stack-item"><b>fastembed (ONNX)</b><span>local embeddings, CPU</span></div>
+        <div class="stack-item"><b>GitHub Actions</b><span>the gate + baseline</span></div>
+        <div class="stack-item"><b>Langfuse Cloud</b><span>hobby plan tracing</span></div>
+        <div class="stack-item"><b>GitHub Pages</b><span>this site</span></div>
+        <div class="stack-item"><b>Response cache</b><span>re-runs cost 0 calls</span></div>
+      </div>
+      <h3 class="mt">From the production version</h3>
+      <p>The original ran inside a company's Kubernetes cluster against a live, multilingual medical-genetics assistant, with a private gold set and dashboards for the team. This rebuild keeps the ideas: calibrated similarity thresholds, a rubric judge with a safety hard gate, regression checks against a baseline. It swaps every piece of infrastructure for a free, public one.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Data: <a href="https://github.com/abachaa/MedQuAD">MedQuAD</a> (Ben Abacha &amp; Demner-Fushman, 2019, CC BY 4.0), public-domain NIH/CDC subsets only. Code: MIT.</p>
+      <p>Demo of an evaluation method, not medical advice. Answers shown were generated by a small LLM and may be wrong.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
