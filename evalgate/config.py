@@ -27,6 +27,8 @@ class Settings:
     prompt_path: Path
     min_pass_rate: float
     max_drop: float
+    max_criterion_drop: float
+    max_sim_drop: float
     min_interval: float
 
     @classmethod
@@ -45,6 +47,8 @@ class Settings:
             prompt_path=Path(_env("PROMPT_PATH", "agent/system_prompt.md")),
             min_pass_rate=float(_env("GATE_MIN_PASS_RATE", "0.70")),
             max_drop=float(_env("GATE_MAX_DROP", "0.05")),
+            max_criterion_drop=float(_env("GATE_MAX_CRITERION_DROP", "0.25")),
+            max_sim_drop=float(_env("GATE_MAX_SIM_DROP", "0.03")),
             # Seconds between uncached API calls; keeps us under free-tier requests-per-minute limits.
             min_interval=float(_env("LLM_MIN_INTERVAL", "6.5")),
         )

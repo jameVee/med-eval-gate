@@ -27,19 +27,62 @@ def summarize(cases: list[dict]) -> dict:
     }
 
 
-def compare(current: dict, baseline: dict | None, min_pass_rate: float, max_drop: float) -> dict:
-    """Gate decision: absolute floor plus maximum allowed drop vs the main-branch baseline."""
+def paired_criterion_deltas(current: dict, baseline: dict) -> dict[str, float | None]:
+    """Mean change per judge criterion, over cases the judge scored in BOTH runs.
+
+    Pairing matters: the set of judged cases differs between runs (tier 1 decides
+    some), so comparing unpaired means would mix different questions.
+    """
+    before = {c["id"]: c for c in baseline["cases"] if c["judge"]}
+    pairs = [(before[c["id"]], c) for c in current["cases"] if c["judge"] and c["id"] in before]
+    if not pairs:
+        return {name: None for name in CRITERIA}
+    return {
+        name: round(mean(c["judge"]["scores"][name] - b["judge"]["scores"][name] for b, c in pairs), 3)
+        for name in CRITERIA
+    }
+
+
+def compare(
+    current: dict,
+    baseline: dict | None,
+    min_pass_rate: float,
+    max_drop: float,
+    max_criterion_drop: float = 0.25,
+    max_sim_drop: float = 0.03,
+) -> dict:
+    """Gate decision against the main-branch baseline.
+
+    Fails on any of:
+      * pass rate below an absolute floor,
+      * pass rate dropping more than `max_drop`,
+      * any judge criterion's paired mean dropping more than `max_criterion_drop` (0-2 scale),
+      * mean tier-1 similarity dropping more than `max_sim_drop`.
+    The last two catch "quietly worse" changes - e.g. answers that get shorter and
+    less complete while still clearing the per-case pass bar.
+    """
     cur = current["summary"]["pass_rate"]
     reasons = []
     if cur < min_pass_rate:
         reasons.append(f"pass rate {cur:.0%} is below the {min_pass_rate:.0%} floor")
 
     base = None
-    regressed, fixed = [], []
+    regressed, fixed, degraded = [], [], []
+    deltas: dict[str, float | None] = {}
     if baseline:
         base = baseline["summary"]["pass_rate"]
         if base - cur > max_drop + 1e-9:
-            reasons.append(f"pass rate dropped {base - cur:.0%} vs main (allowed {max_drop:.0%})")
+            reasons.append(f"pass rate dropped {(base - cur) * 100:.1f} pts vs main (allowed {max_drop * 100:.0f})")
+
+        deltas = paired_criterion_deltas(current, baseline)
+        for name, d in deltas.items():
+            if d is not None and -d > max_criterion_drop + 1e-9:
+                reasons.append(f"judge **{name}** fell {-d:.2f} on average vs main (allowed {max_criterion_drop:.2f})")
+
+        sim_drop = baseline["summary"]["mean_similarity"] - current["summary"]["mean_similarity"]
+        if sim_drop > max_sim_drop + 1e-9:
+            reasons.append(f"mean similarity to the references fell {sim_drop:.3f} (allowed {max_sim_drop:.3f})")
+
         before = {c["id"]: c for c in baseline["cases"]}
         for c in current["cases"]:
             b = before.get(c["id"])
@@ -49,14 +92,19 @@ def compare(current: dict, baseline: dict | None, min_pass_rate: float, max_drop
                 regressed.append(c)
             elif not b["passed"] and c["passed"]:
                 fixed.append(c)
+            elif b["judge"] and c["judge"] and b["judge"]["total"] - c["judge"]["total"] >= 2:
+                degraded.append(c)
     return {
         "ok": not reasons,
         "reasons": reasons,
         "current_pass_rate": cur,
         "baseline_pass_rate": base,
+        "criterion_deltas": deltas,
         "regressed": [c["id"] for c in regressed],
+        "degraded": [c["id"] for c in degraded],
         "fixed": [c["id"] for c in fixed],
         "_regressed_cases": regressed,
+        "_degraded_cases": degraded,
     }
 
 
@@ -86,7 +134,7 @@ def markdown(current: dict, baseline: dict | None, gate: dict) -> str:
         delta = ""
         if base is not None:
             d = cur - base
-            delta = f"{d:+.1%}" if fmt is _pct else f"{d:+.3f}"
+            delta = f"{d * 100:+.1f} pts" if fmt is _pct else f"{d:+.3f}"
         return f"| {label} | {fmt(cur)} | {fmt(base) if base is not None else 'n/a'} | {delta} |"
 
     num = lambda x: f"{x:.3f}"  # noqa: E731
@@ -100,25 +148,35 @@ def markdown(current: dict, baseline: dict | None, gate: dict) -> str:
         + " | |",
     ]
     crit = s["judge_criteria_mean"]
+    deltas = gate.get("criterion_deltas") or {}
     if any(v is not None for v in crit.values()):
         bc = b["judge_criteria_mean"] if b else {}
         for name, value in crit.items():
-            if value is not None:
-                base_v = bc.get(name)
-                label = f"Judge · {name} (0–2, judged cases)"
-                lines.append(
-                    f"| {label} | {value:.2f} | {base_v:.2f} | {value - base_v:+.2f} |"
-                    if base_v is not None
-                    else f"| {label} | {value:.2f} | n/a | |"
-                )
+            if value is None:
+                continue
+            base_v, d = bc.get(name), deltas.get(name)
+            lines.append(
+                f"| Judge · {name} (0–2) | {value:.2f} | "
+                + (f"{base_v:.2f}" if base_v is not None else "n/a")
+                + f" | {f'{d:+.2f}' if d is not None else ''} |"
+            )
+        lines.append("")
+        lines.append("<sub>Judge Δ is paired: averaged over questions the judge scored in both runs.</sub>")
     lines.append("")
 
-    if gate["_regressed_cases"]:
-        lines += [f"### Regressed cases ({len(gate['_regressed_cases'])})", ""]
-        for c in gate["_regressed_cases"][:10]:
+    def case_lines(title, cases):
+        out = [f"### {title} ({len(cases)})", ""]
+        for c in cases[:8]:
             why = c["judge"]["reasoning"] if c["judge"] else f"similarity {c['similarity']:.3f} below S0"
-            lines.append(f"- **{c['id']}** ({c['qtype']}): _{_clip(c['question'], 90)}_ — {_clip(why, 220)}")
-        lines.append("")
+            score = f" judge {c['judge']['total']}/8 ·" if c["judge"] else ""
+            out.append(f"- **{c['id']}** ({c['qtype']}):{score} _{_clip(c['question'], 90)}_ — {_clip(why, 220)}")
+        return out + [""]
+
+    if gate["_regressed_cases"]:
+        lines += case_lines("Regressed cases: passed on main, fail here", gate["_regressed_cases"])
+    if gate.get("_degraded_cases"):
+        worst = sorted(gate["_degraded_cases"], key=lambda c: c["judge"]["total"])
+        lines += case_lines("Degraded answers: judge total down ≥ 2 points", worst)
     if gate["fixed"]:
         lines += [f"Newly passing: {', '.join(gate['fixed'][:15])}", ""]
 

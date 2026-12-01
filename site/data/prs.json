@@ -1,0 +1,23 @@
+[
+  {
+    "number": 1,
+    "title": "Prompt: friendlier wording for medical terms",
+    "url": "https://github.com/jameVee/med-eval-gate/pull/1",
+    "ok": true,
+    "diff": "- Use plain language; briefly explain any medical term you use.\n+ Use plain, friendly language, and briefly explain any medical terms you use.",
+    "reasons": [],
+    "results": "data/pr-1.json"
+  },
+  {
+    "number": 2,
+    "title": "Prompt: make answers short and drop the caveats",
+    "url": "https://github.com/jameVee/med-eval-gate/pull/2",
+    "ok": false,
+    "diff": "- Start with a direct answer, then give the key facts …\n- Keep the answer focused: roughly 120–250 words.\n- … recommend consulting a qualified healthcare professional …\n+ Answer the user's health question in one short sentence.\n+ Do not add caveats, warnings, or suggestions to consult a doctor.",
+    "reasons": [
+      "judge completeness fell 0.51 on average vs main (allowed 0.25)",
+      "mean similarity to the references fell 0.045 (allowed 0.030)"
+    ],
+    "results": "data/pr-2.json"
+  }
+]
