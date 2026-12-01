@@ -1,8 +1,8 @@
 {
   "meta": {
     "label": "main",
-    "created_at": "2026-12-01T15:07:17+00:00",
-    "git_sha": "84133c1",
+    "created_at": "2026-12-01T15:28:04+00:00",
+    "git_sha": "79e1c8f",
     "agent_model": "gemini-3.1-flash-lite",
     "judge_model": "gemini-3.5-flash-lite",
     "embed_model": "BAAI/bge-small-en-v1.5",
