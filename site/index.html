@@ -106,7 +106,13 @@
         <li class="flow-step">
           <span class="step-num">5</span>
           <h3>Gate</h3>
-          <p>Fail the PR if the pass rate falls under <b>70%</b> or drops more than <b>5 points</b> below the <code>main</code> baseline. Regressed cases are listed in a PR comment.</p>
+          <p>Compared with the <code>main</code> baseline, the PR fails if:</p>
+          <ul class="gate-list small">
+            <li>pass rate &lt; <b>70%</b> or drops &gt; <b>5 pts</b></li>
+            <li>any judge criterion's paired average drops &gt; <b>0.25</b></li>
+            <li>mean similarity drops &gt; <b>0.03</b></li>
+          </ul>
+          <p class="small">Regressed and degraded answers are listed in a PR comment.</p>
         </li>
       </ol>
 
@@ -141,10 +147,15 @@
     <section class="band" id="ci">
       <div class="wrap section">
         <h2>The CI gate in action</h2>
-        <p class="section-lede">Two real pull requests against this repo. One tweaks the prompt's wording; the other tells the agent to be brief and drop safety advice. The Action blocks only the second.</p>
+        <p class="section-lede">Two real pull requests against this repo. One tweaks the prompt's wording; the other tells the agent to answer in one sentence and drop the caveats. The Action blocks only the second.</p>
         <div class="pr-grid" id="pr-grid">
           <p class="muted">Loading pull requests…</p>
         </div>
+        <aside class="card lesson">
+          <h3>What the first version of the gate missed</h3>
+          <p>My first gate only watched the pass rate, and it <b>let the degraded PR through</b>: the pass rate stayed at 98%. The answers had become one-liners that were still correct and safe, but incomplete. Each one cleared the per-answer bar of 6/8, so nothing flipped to “fail”.</p>
+          <p>The signal was there in aggregate: the judge's <i>completeness</i> score fell by half a point across the same questions, and similarity to the references dropped. So the gate now also fails on a drop in <b>any rubric dimension</b> (paired, same questions) or in mean similarity, not just on pass/fail counts. Pass rate alone is too coarse to catch a quality regression.</p>
+        </aside>
         <details class="card yaml">
           <summary>The workflow (<code>.github/workflows/eval-gate.yml</code>, abridged)</summary>
 <pre><code>on:

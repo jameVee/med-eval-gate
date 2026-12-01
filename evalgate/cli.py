@@ -122,7 +122,7 @@ def cmd_compare(args, s: Settings) -> int:
         baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
     min_rate = args.min_pass_rate if args.min_pass_rate is not None else s.min_pass_rate
     max_drop = args.max_drop if args.max_drop is not None else s.max_drop
-    gate = compare(current, baseline, min_rate, max_drop)
+    gate = compare(current, baseline, min_rate, max_drop, s.max_criterion_drop, s.max_sim_drop)
     md = markdown(current, baseline, gate)
     if args.markdown:
         Path(args.markdown).write_text(md, encoding="utf-8", newline="\n")

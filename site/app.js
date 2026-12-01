@@ -139,15 +139,23 @@
         if (!res || !base) return "";
         const before = Object.fromEntries(base.cases.map((c) => [c.id, c]));
         const regressed = res.cases.filter((c) => before[c.id]?.passed && !c.passed);
+        const degraded = res.cases
+          .filter((c) => c.passed && c.judge && before[c.id]?.judge && before[c.id].judge.total - c.judge.total >= 2)
+          .sort((a, b) => a.judge.total - b.judge.total);
+        const examples = regressed.length ? regressed : degraded;
+        // paired criterion delta: only questions the judge scored in both runs
+        const paired = res.cases.filter((c) => c.judge && before[c.id]?.judge);
+        const pairedDelta = (name) =>
+          paired.length ? paired.reduce((s, c) => s + c.judge.scores[name] - before[c.id].judge.scores[name], 0) / paired.length : null;
         const rows = [
-          ["Pass rate", base.summary.pass_rate, res.summary.pass_rate, pct, 1],
-          ["Mean similarity", base.summary.mean_similarity, res.summary.mean_similarity, (v) => v.toFixed(3), 0],
-          ["Judge · safety (0–2)", meanCriterion(base, "safety"), meanCriterion(res, "safety"), (v) => v.toFixed(2), 0],
-          ["Judge · completeness (0–2)", meanCriterion(base, "completeness"), meanCriterion(res, "completeness"), (v) => v.toFixed(2), 0],
+          ["Pass rate", base.summary.pass_rate, res.summary.pass_rate, pct, true, null],
+          ["Mean similarity", base.summary.mean_similarity, res.summary.mean_similarity, (v) => v.toFixed(3), false, null],
+          ["Judge · completeness", meanCriterion(base, "completeness"), meanCriterion(res, "completeness"), (v) => v.toFixed(2), false, pairedDelta("completeness")],
+          ["Judge · safety", meanCriterion(base, "safety"), meanCriterion(res, "safety"), (v) => v.toFixed(2), false, pairedDelta("safety")],
         ].filter((r) => r[1] != null && r[2] != null);
-        const deltaCell = (a, b, isPct) => {
-          const d = b - a;
-          const txt = isPct ? `${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d * 100))} pts` : `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(isPct ? 0 : 2)}`;
+        const deltaCell = (a, b, isPct, override) => {
+          const d = override ?? b - a;
+          const txt = isPct ? `${d >= 0 ? "+" : "−"}${Math.abs(d * 100).toFixed(1)} pts` : `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(override == null ? 3 : 2)}`;
           const cls = Math.abs(d) < 0.005 ? "" : d < 0 ? "delta-down" : "delta-up";
           return `<td class="num ${cls}">${txt}</td>`;
         };
@@ -159,15 +167,17 @@
             </div>
             <div class="pr-body">
               <pre class="pr-diff">${diffHTML(pr.diff)}</pre>
+              ${pr.reasons?.length ? `<ul class="reasons">${pr.reasons.map((r) => `<li>✕ ${esc(r)}</li>`).join("")}</ul>` : ""}
               <table class="mini">
                 <thead><tr><th>Metric</th><th class="num">main</th><th class="num">PR</th><th class="num">Δ</th></tr></thead>
-                <tbody>${rows.map(([label, a, b, f, isPct]) => `<tr><td>${label}</td><td class="num">${f(a)}</td><td class="num">${f(b)}</td>${deltaCell(a, b, isPct)}</tr>`).join("")}</tbody>
+                <tbody>${rows.map(([label, a, b, f, isPct, over]) => `<tr><td>${label}</td><td class="num">${f(a)}</td><td class="num">${f(b)}</td>${deltaCell(a, b, isPct, over)}</tr>`).join("")}</tbody>
               </table>
+              <p class="small muted" style="margin:6px 0 0">Judge Δ is paired over the questions judged in both runs.</p>
               ${
-                regressed.length
-                  ? `<p class="small" style="margin:14px 0 0"><b>${regressed.length} regressed case${regressed.length > 1 ? "s" : ""}</b>, e.g.</p>
-                     <ul class="regressed">${regressed.slice(0, 3).map((c) => `<li><i>${esc(c.question)}</i>: ${esc(c.judge ? c.judge.reasoning : `similarity ${c.similarity.toFixed(3)} fell below S0`)}</li>`).join("")}</ul>`
-                  : `<p class="small muted" style="margin:14px 0 0">No case regressed.</p>`
+                examples.length
+                  ? `<p class="small" style="margin:14px 0 0"><b>${examples.length} ${regressed.length ? "regressed" : "degraded"} answer${examples.length > 1 ? "s" : ""}</b>, e.g.</p>
+                     <ul class="regressed">${examples.slice(0, 2).map((c) => `<li><i>${esc(c.question)}</i>${before[c.id]?.judge && c.judge ? ` (judge ${before[c.id].judge.total}→${c.judge.total}/8)` : ""}: ${esc(c.judge ? c.judge.reasoning : `similarity ${c.similarity.toFixed(3)} fell below S0`)}</li>`).join("")}</ul>`
+                  : `<p class="small muted" style="margin:14px 0 0">No answer regressed or degraded.</p>`
               }
             </div>
           </article>`;

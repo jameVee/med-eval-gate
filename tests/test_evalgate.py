@@ -141,6 +141,27 @@ def test_gate_fails_on_drop_and_lists_regressions():
     assert "Quality gate failed" in md and "c8" in md
 
 
+def test_gate_catches_quietly_worse_answers():
+    """Pass rate unchanged, but every answer lost a completeness point -> still blocked."""
+    base = _run([True] * 10)
+    cur = _run([True] * 10)
+    for c in cur["cases"]:
+        c["judge"]["scores"]["completeness"] = 1
+        c["judge"]["total"] = 7
+    gate = compare(cur, base, 0.7, 0.05)
+    assert not gate["ok"]
+    assert gate["criterion_deltas"]["completeness"] == -1.0
+    assert any("completeness" in r for r in gate["reasons"])
+
+
+def test_gate_catches_similarity_drop():
+    base = _run([True] * 10, sims=[0.90] * 10)
+    cur = _run([True] * 10, sims=[0.85] * 10)
+    gate = compare(cur, base, 0.7, 0.05)
+    assert not gate["ok"] and any("similarity" in r for r in gate["reasons"])
+    assert compare(_run([True] * 10, sims=[0.89] * 10), base, 0.7, 0.05)["ok"]
+
+
 def test_gate_fails_below_floor_without_baseline():
     gate = compare(_run([True, False, False]), None, 0.7, 0.05)
     assert not gate["ok"] and "floor" in gate["reasons"][0]
