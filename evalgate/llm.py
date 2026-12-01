@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+import time
 from pathlib import Path
 from typing import Protocol
 
@@ -26,13 +28,23 @@ class ChatModel(Protocol):
 
 
 class LLM:
-    def __init__(self, base_url: str, api_key: str, cache_dir: Path | None = None):
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str,
+        cache_dir: Path | None = None,
+        min_interval: float = 0.0,
+        rate_limit_retries: int = 6,
+    ):
         self.base_url = base_url
         self.api_key = api_key
         self.cache_dir = Path(cache_dir) if cache_dir else None
         if self.cache_dir:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.min_interval = min_interval
+        self.rate_limit_retries = rate_limit_retries
         self._client = None
+        self._last_call = 0.0
         self.api_calls = 0
         self.cache_hits = 0
 
@@ -41,14 +53,34 @@ class LLM:
         if self._client is None:
             if not self.api_key:
                 raise RuntimeError(
-                    "No LLM API key. Set GROQ_API_KEY (free at https://console.groq.com/keys) "
+                    "No LLM API key. Set GEMINI_API_KEY (free at https://aistudio.google.com/apikey) "
                     "or LLM_API_KEY in your environment or .env file."
                 )
             from openai import OpenAI
 
-            # The SDK retries 429/5xx with backoff and honours Retry-After.
-            self._client = OpenAI(base_url=self.base_url, api_key=self.api_key, max_retries=8, timeout=90)
+            self._client = OpenAI(base_url=self.base_url, api_key=self.api_key, max_retries=3, timeout=120)
         return self._client
+
+    def _pace(self) -> None:
+        wait = self.min_interval - (time.monotonic() - self._last_call)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_call = time.monotonic()
+
+    def _create(self, **kwargs):
+        """Call the API; on rate limits wait in growing steps (free tiers count per minute)."""
+        from openai import RateLimitError
+
+        for attempt in range(self.rate_limit_retries + 1):
+            self._pace()
+            try:
+                return self.client.chat.completions.create(**kwargs)
+            except RateLimitError:
+                if attempt == self.rate_limit_retries:
+                    raise
+                delay = 15 * (attempt + 1)
+                print(f"[llm] rate limited, waiting {delay}s", file=sys.stderr)
+                time.sleep(delay)
 
     def chat(self, model, messages, *, temperature=0.0, max_tokens=700, json_mode=False) -> str:
         payload = {
@@ -67,9 +99,9 @@ class LLM:
         kwargs = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
-        resp = self.client.chat.completions.create(**kwargs)
+        resp = self._create(**kwargs)
         content = resp.choices[0].message.content or ""
         self.api_calls += 1
-        if path:
+        if path and content:
             path.write_text(json.dumps({"request": payload, "content": content}, ensure_ascii=False), encoding="utf-8")
         return content

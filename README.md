@@ -2,7 +2,7 @@
 
 **A two-tier quality gate for LLM answers: embedding similarity first, LLM-as-a-Judge for the uncertain middle, enforced in CI.**
 
-An open-source version of a system I built in production at Genotek, rebuilt from scratch on public data. It runs on a public medical Q&A dataset and costs $0 to operate.
+Based on research I did during my internship at Genotek, rebuilt from scratch as an open-source tool. It runs on a public medical Q&A dataset, uses no company code or data, and costs $0 to operate.
 
 🔗 **Live demo & results explorer:** https://jamevee.github.io/med-eval-gate/
 
@@ -42,7 +42,7 @@ LLM responses are cached by `(model, messages, params)`, so re-running an unchan
 
 ```bash
 pip install -e ".[dev,langfuse]"
-cp .env.example .env          # add a free GROQ_API_KEY from console.groq.com
+cp .env.example .env          # add a free GEMINI_API_KEY from aistudio.google.com/apikey
 evalgate run --out results.json                 # agent → tier 1 → tier 2
 evalgate compare --current results.json --baseline baseline/results.json
 pytest -q
@@ -61,7 +61,7 @@ Set `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` (the free Langfuse Cloud pla
 
 | Piece | Choice |
 |---|---|
-| Agent & judge LLMs | Groq free tier: `llama-3.1-8b-instant` (agent), `llama-3.3-70b-versatile` (judge) |
+| Agent & judge LLMs | Google Gemini free tier via its OpenAI-compatible API: `gemini-2.5-flash-lite` (agent), `gemini-2.5-flash` (judge) |
 | Embeddings | `BAAI/bge-small-en-v1.5` via fastembed (ONNX, CPU) |
 | CI | GitHub Actions (public repo) |
 | Tracing | Langfuse Cloud Hobby |

@@ -177,7 +177,7 @@ def test_llm_cache_avoids_second_call(tmp_path, monkeypatch):
 
 
 def test_missing_key_is_a_clear_error(tmp_path):
-    with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         LLM("http://x", "", tmp_path).chat("m", [{"role": "user", "content": "new"}])
 
 

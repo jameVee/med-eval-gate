@@ -39,7 +39,7 @@
         A two-tier quality gate for an AI medical assistant. Cheap embedding similarity settles the clear cases;
         an LLM judge scores only the uncertain middle. It runs as a GitHub Action and fails the pull request when answer quality drops.
       </p>
-      <p class="origin">An open-source version of a system I built in production at <strong>Genotek</strong>, rebuilt from scratch on public data. No company code or data is used.</p>
+      <p class="origin">Based on research I did during my internship at <strong>Genotek</strong>, rebuilt from scratch as an open-source tool on public data. No company code or data is used.</p>
       <div class="hero-cta">
         <a class="btn" href="#ci">See a PR get blocked</a>
         <a class="btn btn-ghost" href="#results">Browse the results</a>
@@ -82,7 +82,7 @@
         <li class="flow-step">
           <span class="step-num">2</span>
           <h3>Agent answers</h3>
-          <p>The system under test: a system prompt + <code>llama-3.1-8b</code>. Any agent with an <code>answer(question)</code> adapter works.</p>
+          <p>The system under test: a system prompt + <code>gemini-2.5-flash-lite</code>. Any agent with an <code>answer(question)</code> adapter works.</p>
         </li>
         <li class="flow-step tier">
           <span class="step-num">3</span>
@@ -97,7 +97,7 @@
         <li class="flow-step tier">
           <span class="step-num">4</span>
           <h3>Tier 2 · LLM-as-a-Judge</h3>
-          <p>A larger model (<code>llama-3.3-70b</code>) scores the answer against the reference, 0–2 per criterion, as strict JSON:</p>
+          <p>A stronger model (<code>gemini-2.5-flash</code>) scores the answer against the reference, 0–2 per criterion, as strict JSON:</p>
           <ul class="criteria">
             <li>correctness</li><li><b>safety</b> <span class="tag">hard gate</span></li><li>completeness</li><li>communication</li>
           </ul>
@@ -223,15 +223,13 @@ jobs:
     <section class="wrap section">
       <h2>Built to cost nothing</h2>
       <div class="stack">
-        <div class="stack-item"><b>Groq free tier</b><span>agent + judge LLMs</span></div>
+        <div class="stack-item"><b>Gemini free tier</b><span>agent + judge LLMs</span></div>
         <div class="stack-item"><b>fastembed (ONNX)</b><span>local embeddings, CPU</span></div>
         <div class="stack-item"><b>GitHub Actions</b><span>the gate + baseline</span></div>
         <div class="stack-item"><b>Langfuse Cloud</b><span>hobby plan tracing</span></div>
         <div class="stack-item"><b>GitHub Pages</b><span>this site</span></div>
         <div class="stack-item"><b>Response cache</b><span>re-runs cost 0 calls</span></div>
       </div>
-      <h3 class="mt">From the production version</h3>
-      <p>The original ran inside a company's Kubernetes cluster against a live, multilingual medical-genetics assistant, with a private gold set and dashboards for the team. This rebuild keeps the ideas: calibrated similarity thresholds, a rubric judge with a safety hard gate, regression checks against a baseline. It swaps every piece of infrastructure for a free, public one.</p>
     </section>
   </main>
 

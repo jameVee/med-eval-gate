@@ -51,7 +51,7 @@ def cmd_calibrate(args, s: Settings) -> int:
 
     cases = read_jsonl(s.gold_path)
     refs = [c["reference"] for c in cases]
-    llm = LLM(s.llm_base_url, s.llm_api_key, s.cache_dir)
+    llm = LLM(s.llm_base_url, s.llm_api_key, s.cache_dir, s.min_interval)
     rewrites = rewrite_references(llm, s.judge_model, refs)
     emb = FastEmbedder(s.embed_model)
     th = calibrate(emb.embed(refs), emb.embed(rewrites), groups=[c["focus"].lower() for c in cases])
@@ -76,7 +76,7 @@ def cmd_run(args, s: Settings) -> int:
     if args.limit:
         cases = cases[: args.limit]
     thresholds = json.loads(s.thresholds_path.read_text(encoding="utf-8"))
-    llm = LLM(s.llm_base_url, s.llm_api_key, s.cache_dir)
+    llm = LLM(s.llm_base_url, s.llm_api_key, s.cache_dir, s.min_interval)
     agent = Agent.from_file(llm, s.agent_model, s.prompt_path)
     judge = Judge(llm, s.judge_model)
     embedder = FastEmbedder(s.embed_model)

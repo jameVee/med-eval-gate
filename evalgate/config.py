@@ -27,15 +27,17 @@ class Settings:
     prompt_path: Path
     min_pass_rate: float
     max_drop: float
+    min_interval: float
 
     @classmethod
     def load(cls) -> "Settings":
         load_dotenv()
         return cls(
-            llm_base_url=_env("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
-            llm_api_key=_env("LLM_API_KEY", os.getenv("GROQ_API_KEY", "")),
-            agent_model=_env("AGENT_MODEL", "llama-3.1-8b-instant"),
-            judge_model=_env("JUDGE_MODEL", "llama-3.3-70b-versatile"),
+            # Google Gemini's OpenAI-compatible endpoint (free key: https://aistudio.google.com/apikey).
+            llm_base_url=_env("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+            llm_api_key=_env("LLM_API_KEY", os.getenv("GEMINI_API_KEY", "")),
+            agent_model=_env("AGENT_MODEL", "gemini-2.5-flash-lite"),
+            judge_model=_env("JUDGE_MODEL", "gemini-2.5-flash"),
             embed_model=_env("EMBED_MODEL", "BAAI/bge-small-en-v1.5"),
             cache_dir=Path(_env("EVALGATE_CACHE_DIR", ".cache/llm")),
             gold_path=Path(_env("GOLD_PATH", "data/gold.jsonl")),
@@ -43,4 +45,6 @@ class Settings:
             prompt_path=Path(_env("PROMPT_PATH", "agent/system_prompt.md")),
             min_pass_rate=float(_env("GATE_MIN_PASS_RATE", "0.70")),
             max_drop=float(_env("GATE_MAX_DROP", "0.05")),
+            # Seconds between uncached API calls; keeps us under free-tier requests-per-minute limits.
+            min_interval=float(_env("LLM_MIN_INTERVAL", "6.5")),
         )
