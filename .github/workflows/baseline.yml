@@ -40,10 +40,10 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.key.outputs.ok == 'true'
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.key.outputs.ok == 'true'
         with:
           python-version: "3.12"
@@ -52,7 +52,7 @@ jobs:
       - if: steps.key.outputs.ok == 'true'
         run: pip install -e ".[langfuse]"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         if: steps.key.outputs.ok == 'true'
         with:
           path: |
