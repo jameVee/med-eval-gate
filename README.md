@@ -31,8 +31,15 @@ gold question ──► agent under test ──► answer
 
 1. It evaluates the PR's agent on the 40-question gold set.
 2. It compares the result with [`baseline/results.json`](baseline/results.json) from `main`.
-3. It posts a sticky PR comment with metrics and the regressed cases.
-4. It **fails the check** if the pass rate is below 70% or dropped more than 5 points.
+3. It posts a sticky PR comment with metrics, regressed cases and degraded answers.
+4. It **fails the check** if any of these happen:
+   - the pass rate is below 70%, or dropped more than 5 points;
+   - any judge criterion's average dropped more than 0.25 (0–2 scale), compared on questions judged in both runs;
+   - mean similarity to the references dropped more than 0.03.
+
+**Why not just the pass rate?** The first version of this gate only checked the pass rate. It let through a PR that turned every answer into a one-liner ([#2](https://github.com/jameVee/med-eval-gate/pull/2)), and the pass rate stayed at 98%. The short answers were still correct and safe, so each one cleared the 6/8 bar. But the judge's *completeness* score fell by half a point and similarity dropped. Watching each rubric dimension catches that kind of quiet regression.
+
+Demo PRs: [#1](https://github.com/jameVee/med-eval-gate/pull/1) is a harmless wording change and passes. [#2](https://github.com/jameVee/med-eval-gate/pull/2) is a degraded prompt and is blocked.
 
 After a merge, [`baseline.yml`](.github/workflows/baseline.yml) re-evaluates `main`, commits the new baseline and republishes the website.
 
